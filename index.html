@@ -298,18 +298,25 @@ nav {
   animation: fadeUp 0.7s 0.35s ease both;
 }
 .social-icon {
-  width: 40px; height: 40px;
+  height: 42px; padding: 0 16px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   text-decoration: none;
   color: var(--text2);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   transition: all 0.2s;
+  --brand: var(--accent);
+  --brand-bg: var(--accent-glow);
 }
-.social-icon:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); transform: translateY(-3px); }
+.social-icon svg, .cd-icon svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+.si-linkedin, .cd-linkedin { --brand: #3b8fe0; --brand-bg: rgba(10,102,194,0.18); }
+.si-github, .cd-github { --brand: var(--text); --brand-bg: var(--surface-hover); }
+.si-medium, .cd-medium { --brand: var(--accent); --brand-bg: var(--accent-glow); }
+.cd-email { --brand: #ea4335; --brand-bg: rgba(234,67,53,0.15); }
+.social-icon:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-bg); transform: translateY(-3px); box-shadow: 0 6px 20px var(--brand-bg); }
 
 
 
@@ -610,8 +617,12 @@ section { padding: 6rem 6%; }
 }
 .proj-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
+#research { background: var(--bg2); }
+.projects-grid.research-grid { grid-template-columns: minmax(0, 860px); }
+.project-meta { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 0.8rem; }
+
 /* CERTIFICATIONS */
-#certifications { background: var(--bg2); }
+#certifications { background: var(--bg); }
 .certs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -656,7 +667,7 @@ section { padding: 6rem 6%; }
 }
 
 /* BLOGS */
-#blogs { background: var(--bg); }
+#blogs { background: var(--bg2); }
 .blogs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -697,7 +708,7 @@ section { padding: 6rem 6%; }
 }
 
 /* ACHIEVEMENTS */
-#achievements { background: var(--bg2); }
+#achievements { background: var(--bg); }
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -729,7 +740,7 @@ section { padding: 6rem 6%; }
 .ach-desc { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
 
 /* CONTACT */
-#contact { background: var(--bg); }
+#contact { background: var(--bg2); }
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -746,17 +757,22 @@ section { padding: 6rem 6%; }
   border-radius: 10px;
   margin-bottom: 0.75rem;
   text-decoration: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  --brand: var(--accent);
+  --brand-bg: var(--accent-glow);
 }
-.contact-detail:hover { border-color: var(--border-accent); }
+.contact-detail:hover { border-color: var(--brand); background: var(--brand-bg); transform: translateX(4px); }
+.contact-detail:hover .cd-icon { color: var(--brand); border-color: var(--brand); }
 .cd-icon {
   width: 36px; height: 36px;
   border-radius: 8px;
   background: var(--accent-glow);
   border: 1px solid var(--border-accent);
+  color: var(--text2);
   display: flex; align-items: center; justify-content: center;
   font-size: 1rem;
   flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s;
 }
 .cd-label { font-size: 0.72rem; color: var(--text3); font-weight: 500; letter-spacing: 0.05em; }
 .cd-value { font-size: 0.88rem; color: var(--text); font-weight: 500; }
@@ -842,6 +858,10 @@ footer a { color: var(--accent); text-decoration: none; }
 }
 
 /* MOBILE */
+@media (max-width: 1180px) {
+  .nav-links a { padding: 6px 7px; font-size: 0.76rem; }
+  .nav-cta { display: none; }
+}
 @media (max-width: 900px) {
   #hero { flex-direction: column-reverse; justify-content: center; text-align: left; align-items: flex-start; }
   .hero-photo { width: 200px; height: 200px; }
@@ -867,10 +887,11 @@ footer a { color: var(--accent); text-decoration: none; }
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#certifications">Certs</a></li>
     <li><a href="#blogs">Blogs</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="GANDHAM_LAXMI_PRASANNA_10_12_2026.pdf" target="_blank">Resume</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="GANDHAM_LAXMI_PRASANNA_12_12_2026.pdf" target="_blank">Resume</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -891,14 +912,14 @@ footer a { color: var(--accent); text-decoration: none; }
     <p class="hero-desc">Data-focused professional with experience in enterprise data analysis, data validation, migration testing, and quality assurance. I build analytical dashboards, investigate data inconsistencies, and turn findings into actionable insights.</p>
 
     <div class="hero-buttons">
-      <a href="GANDHAM_LAXMI_PRASANNA_10_12_2026.pdf" target="_blank" class="btn-grad">📄 View Resume</a>
+      <a href="GANDHAM_LAXMI_PRASANNA_12_12_2026.pdf" target="_blank" class="btn-grad">📄 View Resume</a>
       <a href="#projects" class="btn-ghost">View My Work →</a>
     </div>
 
     <div class="hero-socials">
-      <a href="https://www.linkedin.com/in/laxmi-prasanna-gandham-882b3b227/" target="_blank" class="social-icon" title="LinkedIn">in</a>
-      <a href="https://github.com/laxmiprasanna-gandham" target="_blank" class="social-icon" title="GitHub">GH</a>
-      <a href="https://medium.com/@laxmiprasanna19" target="_blank" class="social-icon" title="Medium">M</a>
+      <a href="https://www.linkedin.com/in/laxmi-prasanna-gandham-882b3b227/" target="_blank" rel="noopener" class="social-icon si-linkedin" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+      <a href="https://github.com/laxmiprasanna-gandham" target="_blank" rel="noopener" class="social-icon si-github" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+      <a href="https://medium.com/@laxmiprasanna19" target="_blank" rel="noopener" class="social-icon si-medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.38-6.42 3.39 2.88 3.39 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><span>Medium</span></a>
     </div>
   </div>
 
@@ -911,10 +932,10 @@ footer a { color: var(--accent); text-decoration: none; }
     <div class="about-grid reveal">
       <div class="about-text">
         <p class="section-tag">About Me</p>
-        <h2 class="section-heading">From circuits to<br>data pipelines.</h2>
+        <h2 class="section-heading">Engineering roots.<br>Data-driven decisions.</h2>
         <div class="divider"></div>
-        <p>I'm an <strong>Electrical and Electronics Engineering graduate</strong> who discovered a strong pull toward data, AI, and digital systems. My engineering foundation gives me a systems-thinking advantage — I don't just clean data, I understand the operational and physical processes behind it.</p>
-        <p>I began on <strong>EcoSys</strong> as an Implementation Analyst Intern at <strong>Hexagon R&D India</strong> and now work as an <strong>Implementation Analyst at Octave</strong>, on client projects in Malaysia — validating data, workflows and configurations, testing REST APIs in Postman, and supporting migrations.</p>
+        <p>I'm an <strong>Electrical and Electronics Engineering graduate</strong> who combines an engineering foundation with data analytics. I don't just clean data — I understand the operational and physical processes behind it, from power electronics and EV systems to enterprise project data.</p>
+        <p>I began on <strong>EcoSys</strong> as an Implementation Analyst Intern at <strong>Hexagon</strong> and now work as an <strong>Implementation Analyst at Octave</strong>, on client projects in Malaysia — validating data, workflows and configurations, testing REST APIs in Postman, and supporting migrations.</p>
         <p>I complement this with projects in <strong>Python, SQL, and Power BI</strong>, building dashboards, predictive models, and data-driven reports that support real decisions. I'm equally comfortable in a code editor and a stakeholder meeting.</p>
       </div>
       <div>
@@ -922,7 +943,7 @@ footer a { color: var(--accent); text-decoration: none; }
           <div class="highlight-card">
             <div class="hc-icon">🎓</div>
             <div class="hc-label">Education</div>
-            <div class="hc-value">B.Tech EEE · CGPA 9.01</div>
+            <div class="hc-value">B.Tech EEE · CGPA 9.05</div>
           </div>
           <div class="highlight-card">
             <div class="hc-icon">🏢</div>
@@ -937,7 +958,7 @@ footer a { color: var(--accent); text-decoration: none; }
           <div class="highlight-card">
             <div class="hc-icon">📝</div>
             <div class="hc-label">Published</div>
-            <div class="hc-value">Springer · 2024</div>
+            <div class="hc-value">Springer 2024 · JETIR 2025</div>
           </div>
           <div class="highlight-card">
             <div class="hc-icon">✍️</div>
@@ -956,8 +977,8 @@ footer a { color: var(--accent); text-decoration: none; }
             <span class="counter-lbl">Tools & Platforms</span>
           </div>
           <div class="counter-stat">
-            <span class="counter-num" data-count="1">0</span>
-            <span class="counter-lbl">Research Paper</span>
+            <span class="counter-num" data-count="2">0</span>
+            <span class="counter-lbl">Research Papers</span>
           </div>
           <div class="counter-stat">
             <span class="counter-num" data-count="3">0</span>
@@ -1049,7 +1070,7 @@ footer a { color: var(--accent); text-decoration: none; }
         <div class="tl-content">
           <div class="tl-date">July 2025 — April 2026</div>
           <div class="tl-role">EcoSys Implementation Analyst Intern</div>
-          <div class="tl-company">Hexagon R&D India · Hyderabad, India</div>
+          <div class="tl-company">Hexagon · Hyderabad, India</div>
           <ul class="tl-list">
             <li><strong>Shinseigiken, Japan (Mar–Apr 2026):</strong> validated project, budget, actuals, and estimate data through QA testing to improve data accuracy and system reliability.</li>
             <li><strong>PWA Timesheets Configuration (Feb–Mar 2026):</strong> configured and tested timesheet workflows, supporting employee utilization tracking and resource reporting.</li>
@@ -1125,9 +1146,45 @@ footer a { color: var(--accent); text-decoration: none; }
 
       <div class="project-card">
         <div class="project-number">03</div>
-        <div class="project-type">Research · Deep Learning</div>
+        <div class="project-type">EV · Power Systems</div>
+        <div class="project-title">Wireless Power Transfer & Regenerative Braking for EVs</div>
+        <p class="project-desc">Simulated an EV with a BLDC motor that combines wireless power transfer, regenerative braking and a battery–supercapacitor hybrid storage system. The supercapacitor absorbs transient currents to reduce battery stress, while the control strategy holds a stable DC-link voltage.</p>
+        <div class="project-tech">
+          <span class="tech-tag">MATLAB Simulink</span><span class="tech-tag">Power Electronics</span><span class="tech-tag">EV Systems</span><span class="tech-tag">Energy Storage</span>
+        </div>
+        <div class="project-links">
+          <a href="https://jetir.org/papers/JETIR2505786.pdf" target="_blank" class="proj-btn proj-btn-primary">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">04</div>
+        <div class="project-type">Excel · Dashboards</div>
+        <div class="project-title">Sales Performance Dashboard</div>
+        <p class="project-desc">Developed an interactive Excel dashboard using lookup functions and data analysis techniques to track sales performance and present business insights.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Excel</span><span class="tech-tag">Lookups</span><span class="tech-tag">Dashboarding</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/laxmiprasanna-gandham/Sales-Performabce-Analysis-Dashboard-Excel" target="_blank" class="proj-btn proj-btn-primary">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <p class="section-tag">Research</p>
+    <h2 class="section-heading">Published work.</h2>
+    <div class="divider"></div>
+    <div class="projects-grid research-grid reveal">
+      <div class="project-card">
+        <div class="project-type">Conference Paper · Springer · 2024</div>
         <div class="project-title">Deep Learning Based MPPT Control for 200W PV Systems in EVs</div>
-        <p class="project-desc">Designed and published a deep learning-based Maximum Power Point Tracking control system for 200W PV solar setups in electric vehicles. Presented at ICCCEE 2024, published via Springer.</p>
+        <p class="project-meta">International Conference on Computing, Communication and Electrical Engineering (ICCCEE) 2024</p>
+        <p class="project-desc">Designed a deep learning-based Maximum Power Point Tracking (MPPT) control system for 200W PV solar setups in electric vehicles. Presented at ICCCEE 2024 and published by Springer.</p>
         <div class="project-tech">
           <span class="tech-tag">Deep Learning</span><span class="tech-tag">MATLAB</span><span class="tech-tag">PV Systems</span><span class="tech-tag">EV Tech</span>
         </div>
@@ -1137,27 +1194,15 @@ footer a { color: var(--accent); text-decoration: none; }
       </div>
 
       <div class="project-card">
-        <div class="project-number">04</div>
-        <div class="project-type">EV · Power Systems</div>
-        <div class="project-title">Wireless Power Transfer & Regenerative Braking for EVs</div>
-        <p class="project-desc">Developed a simulation and prototype concept integrating wireless charging with regenerative braking to improve EV energy efficiency. Focused on circuit modeling and power flow optimization.</p>
+        <div class="project-type">Journal Paper · JETIR · May 2025</div>
+        <div class="project-title">Optimized Wireless Power Transfer and Energy Storage in Electric Vehicles Using Battery–Supercapacitor System</div>
+        <p class="project-meta">Journal of Emerging Technologies and Innovative Research (JETIR), Vol. 12, Issue 5 · Co-authored</p>
+        <p class="project-desc">Proposed an optimized control strategy integrating Wireless Power Transfer with a hybrid energy storage system (battery + supercapacitor) under regenerative braking. MATLAB/Simulink results show the supercapacitor absorbing transient currents, reducing battery stress and holding a stable DC-link voltage.</p>
         <div class="project-tech">
-          <span class="tech-tag">MATLAB Simulink</span><span class="tech-tag">Power Electronics</span><span class="tech-tag">EV Systems</span>
+          <span class="tech-tag">Wireless Power Transfer</span><span class="tech-tag">HESS</span><span class="tech-tag">Regenerative Braking</span><span class="tech-tag">MATLAB Simulink</span>
         </div>
         <div class="project-links">
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-number">05</div>
-        <div class="project-type">Excel · Dashboards</div>
-        <div class="project-title">Sales Performance Dashboard</div>
-        <p class="project-desc">Developed an interactive Excel dashboard using lookup functions and data analysis techniques to track sales performance and present business insights.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Excel</span><span class="tech-tag">Lookups</span><span class="tech-tag">Dashboarding</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/laxmiprasanna-gandham/Sales-Performabce-Analysis-Dashboard-Excel" target="_blank" class="proj-btn proj-btn-primary">GitHub →</a>
+          <a href="https://jetir.org/papers/JETIR2505786.pdf" target="_blank" class="proj-btn proj-btn-primary">Read Paper →</a>
         </div>
       </div>
     </div>
@@ -1276,7 +1321,7 @@ footer a { color: var(--accent); text-decoration: none; }
       <div class="achievement-card">
         <div class="ach-icon">🏆</div>
         <div>
-          <div class="ach-title">CGPA 9.01 / 10</div>
+          <div class="ach-title">CGPA 9.05 / 10</div>
           <div class="ach-desc">Maintained academic excellence throughout the B.Tech EEE program at Sreenidhi Institute of Science and Technology.</div>
         </div>
       </div>
@@ -1308,8 +1353,8 @@ footer a { color: var(--accent); text-decoration: none; }
       <div class="achievement-card">
         <div class="ach-icon">🌐</div>
         <div>
-          <div class="ach-title">Enterprise Implementation Work — EcoSys</div>
-          <div class="ach-desc">Moved from a Hexagon R&D internship (including a client engagement in Japan) to an Implementation Analyst role at Octave on a client project in Malaysia.</div>
+          <div class="ach-title">Hands-on EcoSys Delivery</div>
+          <div class="ach-desc">Worked across EcoSys data validation, configuration testing, API checks and migration validation for client projects in Japan and Malaysia.</div>
         </div>
       </div>
 
@@ -1327,29 +1372,29 @@ footer a { color: var(--accent); text-decoration: none; }
         <div class="divider"></div>
         <p>Open to data analyst roles, digital transformation projects, analytics consulting, and research collaborations. I respond within 24 hours.</p>
 
-        <a href="mailto:gandhamlaxmi19@gmail.com" class="contact-detail">
-          <div class="cd-icon">📧</div>
+        <a href="mailto:gandhamlaxmi19@gmail.com" class="contact-detail cd-email">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>
           <div>
             <div class="cd-label">Email</div>
             <div class="cd-value">gandhamlaxmi19@gmail.com</div>
           </div>
         </a>
-        <a href="https://www.linkedin.com/in/laxmi-prasanna-gandham-882b3b227/" target="_blank" class="contact-detail">
-          <div class="cd-icon">💼</div>
+        <a href="https://www.linkedin.com/in/laxmi-prasanna-gandham-882b3b227/" target="_blank" rel="noopener" class="contact-detail cd-linkedin">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
           <div>
             <div class="cd-label">LinkedIn</div>
             <div class="cd-value">laxmi-prasanna-gandham</div>
           </div>
         </a>
-        <a href="https://github.com/laxmiprasanna-gandham" target="_blank" class="contact-detail">
-          <div class="cd-icon">💻</div>
+        <a href="https://github.com/laxmiprasanna-gandham" target="_blank" rel="noopener" class="contact-detail cd-github">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
           <div>
             <div class="cd-label">GitHub</div>
             <div class="cd-value">github.com/laxmiprasanna-gandham</div>
           </div>
         </a>
-        <a href="https://medium.com/%40laxmiprasanna19" target="_blank" class="contact-detail">
-          <div class="cd-icon">✍️</div>
+        <a href="https://medium.com/%40laxmiprasanna19" target="_blank" rel="noopener" class="contact-detail cd-medium">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.38-6.42 3.39 2.88 3.39 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></div>
           <div>
             <div class="cd-label">Medium</div>
             <div class="cd-value">@laxmiprasanna19</div>
