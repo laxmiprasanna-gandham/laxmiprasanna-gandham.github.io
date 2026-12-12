@@ -1,50 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Laxmi Prasanna Gandham — Implementation Analyst (EcoSys) skilled in SQL, Power BI, Python and Excel. Data validation, migration testing and analytics dashboards.">
 <meta name="keywords" content="Implementation Analyst, EcoSys, Data Analyst, Power BI, SQL, Python, Excel, Data Validation">
 <title>Laxmi Prasanna Gandham — Implementation Analyst | SQL · Power BI · Python</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;font-size:16px;}
 
 :root {
-  --bg: #0f0d0b;
-  --bg2: #141210;
-  --bg3: #1a1714;
-  --surface: rgba(255,255,255,0.04);
-  --surface-hover: rgba(255,255,255,0.07);
-  --border: rgba(255,255,255,0.08);
-  --border-accent: rgba(196,160,100,0.4);
-  --text: #f0ebe3;
-  --text2: #9a8f82;
-  --text3: #5a5048;
-  --accent: #c4a064;
-  --accent2: #a07840;
-  --accent-glow: rgba(196,160,100,0.12);
-  --gradient: linear-gradient(135deg, #d4b078, #a07840);
-  --heading-font: 'Syne', sans-serif;
+  --bg: #fff8e7;
+  --bg2: #f7ecd8;
+  --bg3: #fffdf8;
+  --surface: #fffdf8;
+  --surface-hover: #f5e6e8;
+  --border: #e5d4c0;
+  --border-accent: rgba(110,26,43,0.28);
+  --text: #2b0d14;
+  --text2: #6b4548;
+  --text3: #9a7a72;
+  --accent: #6e1a2b;
+  --accent2: #c4a484;
+  --accent-glow: rgba(110,26,43,0.08);
+  --gradient: linear-gradient(135deg, #8a2a3c, #6e1a2b);
+  --shadow-hover: rgba(43,13,20,0.14);
+  --nav-bg: rgba(255,248,231,0.9);
+  --board: #cdae8c;
+  --note-a: #fff1d6;
+  --note-b: #efe0cf;
+  --note-c: #f2dde1;
+  --heading-font: 'Fraunces', Georgia, serif;
   --body-font: 'Inter', sans-serif;
 }
 
-[data-theme="light"] {
-  --bg: #faf7f2;
-  --bg2: #f2ede4;
-  --bg3: #ffffff;
-  --surface: rgba(0,0,0,0.03);
-  --surface-hover: rgba(0,0,0,0.06);
-  --border: rgba(0,0,0,0.08);
-  --border-accent: rgba(160,120,64,0.35);
-  --text: #1a1410;
-  --text2: #5a4e42;
-  --text3: #9a8e82;
-  --accent: #8a6030;
-  --accent2: #6a4820;
-  --accent-glow: rgba(138,96,48,0.1);
-  --gradient: linear-gradient(135deg, #b88040, #8a5820);
+[data-theme="dark"] {
+  --bg: #1f0a10;
+  --bg2: #2b0d14;
+  --bg3: #3d1219;
+  --surface: rgba(255,248,231,0.05);
+  --surface-hover: rgba(255,248,231,0.09);
+  --border: rgba(229,212,192,0.14);
+  --border-accent: rgba(196,164,132,0.4);
+  --text: #fff8e7;
+  --text2: #d8c4b0;
+  --text3: #9a8272;
+  --accent: #d9b48f;
+  --accent2: #a0453a;
+  --accent-glow: rgba(196,164,132,0.12);
+  --gradient: linear-gradient(135deg, #a0453a, #6e1a2b);
+  --shadow-hover: rgba(0,0,0,0.45);
+  --nav-bg: rgba(31,10,16,0.88);
+  --board: #4a2a2c;
+  --note-a: #5c2f33;
+  --note-b: #4f2a2e;
+  --note-c: #5a3040;
 }
 
 body {
@@ -67,12 +79,11 @@ nav {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 4%;
   height: 64px;
-  background: rgba(5,8,15,0.85);
-  backdrop-filter: blur(20px);
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   transition: background 0.4s;
 }
-[data-theme="light"] nav { background: rgba(250,247,242,0.92); }
 
 .nav-logo {
   font-family: var(--heading-font);
@@ -370,6 +381,8 @@ section { padding: 6rem 6%; }
   line-height: 1.9;
 }
 .about-text p strong { color: var(--text); font-weight: 500; }
+.about-text p.about-lead { font-family: var(--heading-font); font-style: italic; font-size: 1.2rem; line-height: 1.55; color: var(--accent); }
+.inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .highlight-cards {
   display: grid;
@@ -443,369 +456,298 @@ section { padding: 6rem 6%; }
 }
 .skill-tag:hover { color: var(--accent); border-color: var(--border-accent); background: var(--accent-glow); }
 
-/* EXPERIENCE */
+/* EXPERIENCE ROADMAP */
 #experience { background: var(--bg2); }
-.timeline {
-  position: relative;
-  max-width: 800px;
+.roadmap { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 680px; margin-top: 1rem; --pill: #3d1219; --pill-text: #fff8e7; --org-low: #b0906c; }
+[data-theme="dark"] .roadmap { --pill: #a0453a; --org-low: #d9b48f; }
+.roadmap::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px;
+  background: linear-gradient(90deg, #6e1a2b, #c4a484);
 }
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 16px; top: 0; bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
+.rm-stop { position: relative; z-index: 1; cursor: pointer; outline: none; }
+.rm-stop:hover, .rm-stop:focus-within, .rm-stop.open { z-index: 6; }
+.rm-pill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  padding: 0.45rem 1rem; border-radius: 999px; white-space: nowrap;
+  font-size: 0.85rem; font-weight: 700; color: var(--pill-text); background: var(--pill);
+  box-shadow: 0 4px 12px var(--shadow-hover); transition: transform 0.2s;
 }
-.tl-item {
-  display: flex; gap: 2.5rem;
-  padding-bottom: 3.5rem;
-  position: relative;
+.rm-stop:hover .rm-pill, .rm-stop.open .rm-pill { transform: translate(-50%, -50%) scale(1.08); }
+.rm-label {
+  position: absolute; left: 0; right: 0; padding: 0 0.7rem; text-align: center; transition: opacity 0.2s;
 }
-.tl-dot {
-  flex-shrink: 0;
-  width: 33px; height: 33px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-  z-index: 1;
+.rm-stop.up .rm-label { bottom: calc(50% + 30px); }
+.rm-stop.down .rm-label { top: calc(50% + 30px); }
+.rm-logo {
+  display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 0.7rem; overflow: hidden;
+  border-radius: 50%; background: var(--bg3); border: 1px solid var(--border);
+  box-shadow: 0 6px 16px var(--shadow-hover); font-size: 1.4rem; font-family: var(--heading-font); font-weight: 700; color: var(--accent);
 }
-.tl-dot-inner {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
+.rm-logo img { width: 100%; height: 100%; object-fit: contain; }
+.rm-role { font-family: var(--heading-font); font-size: 1.02rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.3rem; }
+.rm-org { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+.rm-stop.down .rm-org { color: var(--org-low); }
+.rm-hint { margin-top: 0.4rem; font-size: 0.76rem; font-style: italic; color: var(--text3); }
+.rm-card {
+  position: absolute; z-index: 5; left: 50%; width: 340px; padding: 1.3rem 1.4rem 1.2rem;
+  background: var(--bg3); border-radius: 16px; box-shadow: 0 18px 44px var(--shadow-hover);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
-.tl-content {
-  flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.8rem;
-  transition: border-color 0.3s;
-  margin-top: -2px;
+.rm-stop.up .rm-card { bottom: calc(50% + 14px); }
+.rm-stop.down .rm-card { top: calc(50% + 14px); transform: translate(-50%, -8px); }
+.rm-stop:first-child .rm-card { left: 0; transform: translate(0, 8px); }
+.rm-stop:last-child .rm-card { left: auto; right: 0; transform: translate(0, 8px); }
+.rm-stop.down:first-child .rm-card, .rm-stop.down:last-child .rm-card { transform: translate(0, -8px); }
+.rm-card::after { /* connector to the pill */
+  content: ''; position: absolute; left: 50%; width: 1px; height: 14px; background: var(--border-accent);
 }
-.tl-content:hover { border-color: var(--border-accent); }
-.tl-date {
-  font-size: 0.75rem;
-  color: var(--accent);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 0.4rem;
-}
-.tl-role {
-  font-family: var(--heading-font);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.2rem;
-}
-.tl-company {
-  font-size: 0.85rem;
-  color: var(--text2);
-  margin-bottom: 1.2rem;
-  font-weight: 500;
-}
-.tl-list { list-style: none; }
-.tl-list li {
-  font-size: 0.88rem;
-  color: var(--text2);
-  padding: 0.3rem 0 0.3rem 1.4rem;
-  position: relative;
-  line-height: 1.65;
-}
-.tl-list li::before {
-  content: '';
-  position: absolute; left: 0; top: 0.7rem;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.6;
+.rm-stop:first-child .rm-card::after, .rm-stop:last-child .rm-card::after { display: none; }
+.rm-stop.up .rm-card::after { top: 100%; }
+.rm-stop.down .rm-card::after { bottom: 100%; }
+.rm-stop:hover .rm-card, .rm-stop:focus-within .rm-card, .rm-stop.open .rm-card { opacity: 1; visibility: visible; }
+.rm-stop:hover .rm-card, .rm-stop:focus-within .rm-card, .rm-stop.open .rm-card { transform: translate(-50%, 0); }
+.rm-stop:first-child:hover .rm-card, .rm-stop:first-child:focus-within .rm-card, .rm-stop:first-child.open .rm-card,
+.rm-stop:last-child:hover .rm-card, .rm-stop:last-child:focus-within .rm-card, .rm-stop:last-child.open .rm-card { transform: translate(0, 0); }
+.rm-stop:hover .rm-label, .rm-stop.open .rm-label { opacity: 0; }
+.rm-card .rm-logo { width: 52px; height: 52px; box-shadow: none; }
+.rm-card-role { font-family: var(--heading-font); font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.25; }
+.rm-card-org { text-align: center; font-weight: 700; color: var(--accent); margin: 0.2rem 0 0.8rem; }
+.rm-card-when { font-size: 0.8rem; font-weight: 700; color: var(--text2); padding-top: 0.75rem; border-top: 1px dashed var(--border-accent); margin-bottom: 0.5rem; }
+.rm-card ul { list-style: none; }
+.rm-card li { position: relative; padding: 0.18rem 0 0.18rem 1.1rem; font-size: 0.84rem; line-height: 1.55; color: var(--text2); }
+.rm-card li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.rm-card li strong { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) {
+  .roadmap { display: flex; flex-direction: column; height: auto; gap: 1.6rem; padding-left: 1.6rem; }
+  .roadmap::before { left: 0.45rem; right: auto; top: 0; bottom: 0; width: 3px; height: auto; margin: 0; background: linear-gradient(#6e1a2b, #c4a484); }
+  .rm-stop { cursor: default; }
+  .rm-pill { position: static; display: inline-block; transform: none !important; margin-bottom: 0.7rem; }
+  .rm-label { display: none; }
+  .rm-card, .rm-stop .rm-card, .rm-stop:first-child .rm-card, .rm-stop:last-child .rm-card {
+    position: static; width: 100%; opacity: 1; visibility: visible; transform: none !important; box-shadow: 0 8px 22px var(--shadow-hover);
+  }
+  .rm-card::after { display: none; }
 }
 
-/* PROJECTS */
-#projects { background: var(--bg); }
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-.project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+/* BOARD (projects · research · writing) */
+#projects { background: transparent; }
+.board-intro { font-size: 0.95rem; color: var(--text2); max-width: 44rem; margin: -1rem 0 2rem; }
+.board { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.75rem; align-items: start; }
+.board-panel.panel-writing { grid-column: 1 / -1; }
+.board-panel {
   position: relative;
-  overflow: hidden;
+  padding: 1.6rem 1.5rem 2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(110,26,43,0.18);
+  background-color: var(--board);
+  background-image: radial-gradient(rgba(43,13,20,0.14) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  box-shadow: inset 0 2px 14px rgba(43,13,20,0.10), 0 14px 34px var(--shadow-hover);
 }
-.project-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-accent);
-  box-shadow: 0 20px 60px rgba(0,102,255,0.12);
+.panel-title {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 2rem 0.4rem; padding: 0.55rem 1.1rem;
+  font-family: var(--heading-font); font-size: 1.35rem; font-weight: 700;
+  background: var(--bg3); color: var(--text);
+  border-radius: 999px; box-shadow: 0 4px 14px var(--shadow-hover);
 }
-.project-number {
-  font-family: var(--heading-font);
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--border);
-  position: absolute;
-  top: 1rem; right: 1.5rem;
-  line-height: 1;
-  transition: color 0.3s;
+.panel-title .count {
+  font-family: var(--body-font); font-size: 0.75rem; font-weight: 700;
+  min-width: 1.6rem; padding: 0.1rem 0.5rem; text-align: center;
+  color: #fff8e7; background: #6e1a2b; border-radius: 999px;
 }
-.project-card:hover .project-number { color: var(--border-accent); }
-.project-type {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.8rem;
+.notes { display: flex; flex-wrap: wrap; gap: 1.6rem 1.4rem; padding: 0 0.4rem; }
+.note {
+  position: relative; width: 210px; min-height: 175px;
+  padding: 1.8rem 1.1rem 1.1rem; text-align: center; cursor: pointer;
+  background: var(--note-a); color: var(--text);
+  border: none; border-radius: 3px; font: inherit;
+  box-shadow: 0 8px 18px rgba(43,13,20,0.22), 0 1px 2px rgba(43,13,20,0.18);
+  transform: rotate(var(--tilt, -1.2deg));
+  transition: transform 0.25s, box-shadow 0.25s;
 }
-.project-title {
-  font-family: var(--heading-font);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.8rem;
-  line-height: 1.4;
-  max-width: 85%;
+.note:nth-child(3n+2) { background: var(--note-b); --tilt: 1deg; }
+.note:nth-child(3n+3) { background: var(--note-c); --tilt: -0.6deg; }
+.note:nth-child(4n+4) { --tilt: 1.6deg; }
+.note:hover, .note:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 18px 32px rgba(43,13,20,0.3); outline: none; z-index: 2; }
+.note:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note::before {
+  content: ''; position: absolute; top: -9px; left: 50%; width: 15px; height: 15px; margin-left: -7px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6cfae, #b08a5f);
+  box-shadow: 0 3px 5px rgba(43,13,20,0.35);
 }
-.project-desc {
-  font-size: 0.85rem;
-  color: var(--text2);
-  line-height: 1.75;
-  flex: 1;
-  margin-bottom: 1.5rem;
+.note-icon {
+  display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 0.6rem;
+  border-radius: 50%; background: rgba(255,255,255,0.65); font-size: 1.1rem;
 }
-.project-tech {
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
-  margin-bottom: 1.2rem;
-}
-.tech-tag {
-  font-size: 0.72rem;
-  color: var(--text2);
-  background: var(--surface-hover);
-  border: 1px solid var(--border);
-  padding: 3px 10px;
-  border-radius: 5px;
-  font-weight: 500;
-}
-.project-links { display: flex; gap: 0.75rem; }
-.proj-btn {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 7px 16px;
-  border-radius: 7px;
-  text-decoration: none;
-  transition: all 0.2s;
-  display: inline-flex; align-items: center; gap: 5px;
-}
-.proj-btn-primary {
-  background: var(--gradient);
-  color: white;
-}
-.proj-btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-.proj-btn-ghost {
-  border: 1px solid var(--border);
-  color: var(--text2);
-  background: transparent;
-}
-.proj-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.note-title { font-family: var(--heading-font); font-size: 1.02rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.4rem; }
+.note-sub { font-size: 0.8rem; color: var(--text2); line-height: 1.45; margin-bottom: 0.7rem; }
+.note-hint { font-size: 0.75rem; font-style: italic; color: var(--text3); }
 
-#research { background: var(--bg2); }
-.projects-grid.research-grid { grid-template-columns: minmax(0, 860px); }
-.project-meta { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 0.8rem; }
+/* Note detail pop-up */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 2000; display: none;
+  align-items: center; justify-content: center; padding: 1.2rem;
+  background: rgba(43,13,20,0.5); backdrop-filter: blur(4px);
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  position: relative; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
+  padding: 2rem 2rem 2.2rem; border-radius: 18px;
+  background: var(--bg3); color: var(--text);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  animation: popIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem; width: 38px; height: 38px;
+  border-radius: 50%; border: none; cursor: pointer; font-size: 1.2rem; line-height: 1;
+  background: var(--bg2); color: var(--text); transition: background 0.2s, color 0.2s;
+}
+.modal-close:hover { background: var(--accent); color: var(--bg3); }
+.modal-eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; padding-right: 3rem; }
+.modal-badge { display: inline-block; margin-bottom: 0.9rem; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #fff8e7; background: #3d1219; }
+.modal h3 { font-family: var(--heading-font); font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.15; margin-bottom: 0.5rem; }
+.modal-sub { font-size: 0.92rem; font-weight: 500; color: var(--text2); margin-bottom: 0.9rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.4rem; }
+.chip { font-size: 0.76rem; font-weight: 600; padding: 0.28rem 0.8rem; border-radius: 999px; color: var(--text); background: var(--accent-glow); border: 1px solid var(--border-accent); }
+.modal h4 { font-family: var(--heading-font); font-size: 1rem; font-weight: 700; margin: 1.6rem 0 0.5rem; }
+.modal p.body { font-size: 0.98rem; line-height: 1.7; }
+.modal ul { padding-left: 1.2rem; color: var(--text2); font-size: 0.95rem; line-height: 1.65; }
+.modal li { margin-bottom: 0.4rem; }
+.modal-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+.modal-link { display: inline-flex; align-items: center; padding: 0.55rem 1.2rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: #fff8e7; background: var(--gradient); transition: transform 0.2s, box-shadow 0.2s; }
+.modal-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--shadow-hover); }
+body.modal-open { overflow: hidden; }
+@media (max-width: 900px) {
+  .board { grid-template-columns: 1fr; }
+  .note { width: calc(50% - 0.8rem); min-width: 150px; }
+}
+@media (max-width: 420px) { .note { width: 100%; } }
 
-/* CERTIFICATIONS */
-#certifications { background: var(--bg); }
-.certs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
+/* CREDENTIALS & ACHIEVEMENTS */
+#credentials { background: transparent; }
+.cred-panel {
+  padding: 1.6rem 1.5rem 2rem; margin-bottom: 2rem; border-radius: 18px;
+  background: color-mix(in srgb, var(--bg3) 55%, transparent);
+  border: 1px solid var(--border); box-shadow: 0 10px 30px var(--shadow-hover);
+  --plaque-accent: #6e1a2b;
 }
-.cert-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.6rem;
-  display: flex; gap: 1.2rem;
-  align-items: flex-start;
-  transition: border-color 0.3s, transform 0.3s;
+[data-theme="dark"] .cred-panel { --plaque-accent: #a0453a; }
+.cred-panel.panel-achievements { --plaque-accent: #c4a484; }
+.cred-title {
+  display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.4rem 0.2rem;
+  font-family: var(--heading-font); font-size: 1.5rem; font-weight: 700;
 }
-.cert-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
-.cert-logo {
-  width: 48px; height: 48px; flex-shrink: 0;
-  border-radius: 10px;
-  background: var(--gradient);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: white;
-  font-family: var(--heading-font);
+.cred-title .count {
+  font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; min-width: 1.6rem;
+  padding: 0.1rem 0.5rem; text-align: center; border-radius: 999px; color: #fff8e7; background: var(--plaque-accent);
 }
-.cert-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.2rem;
-  line-height: 1.3;
+.plaques { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
+.plaque {
+  position: relative; width: 184px; padding: 1.2rem 1rem 1rem; text-align: left; cursor: pointer;
+  color: var(--text); background: linear-gradient(var(--bg3), color-mix(in srgb, var(--bg3) 72%, var(--bg2)));
+  border-top: 4px solid var(--plaque-accent); border-radius: 14px;
+  box-shadow: 0 6px 18px var(--shadow-hover); transition: width 0.3s, transform 0.25s, box-shadow 0.25s;
 }
-.cert-issuer {
-  font-size: 0.78rem;
-  color: var(--accent);
-  font-weight: 500;
+.plaque:hover, .plaque:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px var(--shadow-hover); outline: none; }
+.plaque:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.plaque::after { content: ''; position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--plaque-accent); opacity: 0.55; }
+.plaque.open { width: 310px; }
+.plaque-logo {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 0.8rem; overflow: hidden;
+  border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--border-accent); font-size: 1.4rem;
 }
-.cert-year {
-  font-size: 0.73rem;
-  color: var(--text3);
-  margin-top: 2px;
-}
+.plaque-logo img { width: 100%; height: 100%; object-fit: contain; }
+.plaque-logo.text { font-family: var(--heading-font); font-weight: 700; font-size: 1rem; color: var(--accent); }
+.plaque-title { font-family: var(--heading-font); font-size: 0.98rem; font-weight: 700; line-height: 1.3; }
+.plaque-more { display: none; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-accent); }
+.plaque.open .plaque-more { display: block; }
+.plaque-meta { font-size: 0.85rem; font-weight: 700; line-height: 1.45; margin-bottom: 0.45rem; }
+.plaque-desc { font-size: 0.82rem; line-height: 1.6; color: var(--text2); margin-bottom: 0.7rem; }
+.plaque-link { font-size: 0.82rem; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.plaque-link:hover { color: var(--accent); }
+@media (max-width: 520px) { .plaque, .plaque.open { width: 100%; } }
 
-/* BLOGS */
-#blogs { background: var(--bg2); }
-.blogs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.2rem;
+/* MOMENTS */
+#moments { background: transparent; }
+#moments[hidden] { display: none; }
+.moments-wrap { position: relative; }
+.moments-track {
+  display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 1.5rem 0.5rem 2rem;
 }
-.blog-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: border-color 0.3s, transform 0.3s;
-  text-decoration: none;
-  display: block;
+.moments-track::-webkit-scrollbar { display: none; }
+.moment {
+  flex: 0 0 auto; height: 270px; padding: 8px; scroll-snap-align: center; background: #fffdf8; border-radius: 10px;
+  box-shadow: 0 10px 26px var(--shadow-hover); transform: rotate(var(--r, -1deg)); transition: transform 0.25s;
 }
-.blog-card:hover { border-color: var(--border-accent); transform: translateY(-4px); }
-.blog-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 0.8rem;
+.moment:nth-child(even) { --r: 1.2deg; }
+.moment:hover { transform: rotate(0deg) scale(1.02); }
+.moment img { display: block; height: 100%; width: auto; border-radius: 6px; }
+.moment-btn {
+  position: absolute; top: 50%; width: 42px; height: 42px; margin-top: -30px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--bg3); color: var(--text); font-size: 1.3rem; cursor: pointer; box-shadow: 0 6px 16px var(--shadow-hover); z-index: 2;
 }
-.blog-title {
-  font-family: var(--heading-font);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.4;
-  margin-bottom: 0.8rem;
-}
-.blog-excerpt { font-size: 0.84rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
-.blog-read {
-  font-size: 0.8rem;
-  color: var(--accent);
-  font-weight: 600;
-  display: inline-flex; align-items: center; gap: 4px;
-}
-
-/* ACHIEVEMENTS */
-#achievements { background: var(--bg); }
-.achievements-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.2rem;
-}
-.achievement-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.6rem;
-  transition: border-color 0.3s, transform 0.3s;
-  display: flex; gap: 1rem; align-items: flex-start;
-}
-.achievement-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
-.ach-icon {
-  width: 44px; height: 44px; flex-shrink: 0;
-  border-radius: 10px;
-  background: var(--accent-glow);
-  border: 1px solid var(--border-accent);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.3rem;
-}
-.ach-title {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.3rem;
-}
-.ach-desc { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+.moment-btn:hover { background: var(--accent); color: var(--bg3); }
+.moment-btn.prev { left: -8px; }
+.moment-btn.next { right: -8px; }
+.moment-dots { display: flex; justify-content: center; gap: 0.55rem; }
+.moment-dots button { width: 10px; height: 10px; padding: 0; border: none; border-radius: 50%; cursor: pointer; background: var(--border-accent); transition: transform 0.2s, background 0.2s; }
+.moment-dots button.active { background: var(--accent); transform: scale(1.35); }
 
 /* CONTACT */
-#contact { background: var(--bg2); }
+#contact { background: color-mix(in srgb, var(--bg2) 55%, transparent); }
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 4rem;
-  align-items: start;
+  align-items: center;
 }
-.contact-info { }
-.contact-info p { font-size: 0.95rem; color: var(--text2); line-height: 1.85; margin-bottom: 2rem; }
+.contact-info p { font-size: 0.97rem; color: var(--text2); line-height: 1.8; margin-bottom: 1.2rem; max-width: 34rem; }
+.contact-info .contact-ask { font-size: 0.9rem; margin-top: 1.6rem; margin-bottom: 0.9rem; }
+.reason-chips { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.reason-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.3rem;
+  border-radius: 999px; background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  box-shadow: 0 2px 8px var(--shadow-hover); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.reason-chip:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 22px var(--shadow-hover); }
+.find-card {
+  position: relative; max-width: 380px; margin-left: auto; padding: 1.6rem 1.5rem 1.2rem;
+  background: var(--bg3); border: 1.5px dashed var(--border-accent); border-radius: 18px;
+  box-shadow: 0 16px 36px var(--shadow-hover); transform: rotate(-1.6deg); transition: transform 0.3s;
+}
+.find-card:hover { transform: rotate(0deg); }
+.find-badge {
+  position: absolute; top: -18px; right: -14px; width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center; background: #c4a484; color: #fff8e7; box-shadow: 0 8px 18px var(--shadow-hover);
+}
+.find-badge svg { width: 24px; height: 24px; fill: currentColor; }
+.find-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text2); margin-bottom: 0.9rem; }
 .contact-detail {
-  display: flex; align-items: center; gap: 0.8rem;
-  padding: 1rem 1.2rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.85rem 0.4rem;
+  border-top: 1px dashed var(--border-accent);
+  border-radius: 8px;
   text-decoration: none;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s;
   --brand: var(--accent);
   --brand-bg: var(--accent-glow);
 }
-.contact-detail:hover { border-color: var(--brand); background: var(--brand-bg); transform: translateX(4px); }
-.contact-detail:hover .cd-icon { color: var(--brand); border-color: var(--brand); }
+.contact-detail:hover { background: var(--brand-bg); transform: translateX(4px); }
+.contact-detail:hover .cd-icon { color: var(--brand); }
 .cd-icon {
-  width: 36px; height: 36px;
-  border-radius: 8px;
-  background: var(--accent-glow);
-  border: 1px solid var(--border-accent);
-  color: var(--text2);
+  width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
-  transition: color 0.2s, border-color 0.2s;
-}
-.cd-label { font-size: 0.72rem; color: var(--text3); font-weight: 500; letter-spacing: 0.05em; }
-.cd-value { font-size: 0.88rem; color: var(--text); font-weight: 500; }
-
-.contact-form { }
-.form-group { margin-bottom: 1.2rem; }
-.form-group label {
-  display: block;
-  font-size: 0.78rem;
   color: var(--text2);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+  transition: color 0.2s;
 }
-.form-group input, .form-group textarea {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  color: var(--text);
-  font-family: var(--body-font);
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s;
-  resize: none;
-}
-.form-group input:focus, .form-group textarea:focus {
-  border-color: var(--accent);
-}
-.form-group textarea { min-height: 120px; }
-::placeholder { color: var(--text3); }
+.cd-label { font-size: 0.7rem; color: var(--text3); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.cd-value { font-size: 0.92rem; color: var(--text); font-weight: 600; word-break: break-word; }
 
 /* FOOTER */
 footer {
@@ -875,28 +817,118 @@ footer a { color: var(--accent); text-decoration: none; }
   section { padding: 4rem 4%; }
   .hero-name { font-size: 2.5rem; }
 }
+
+/* THEME: cosmic latte + burgundy + mocha */
+.hero-name, .section-heading, .project-number, .cert-logo, .counter-num { font-weight: 700; letter-spacing: -0.01em; }
+.hero-name { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.hero-name .accent { background: none; -webkit-text-fill-color: currentColor; color: var(--accent); font-style: italic; }
+.nav-logo { font-style: italic; letter-spacing: 0; }
+#typed-text { font-style: italic; }
+.hero-bg::before { background: radial-gradient(circle, rgba(110,26,43,0.10) 0%, transparent 65%); }
+.hero-bg::after { background: radial-gradient(circle, rgba(196,164,132,0.28) 0%, transparent 65%); }
+.hero-grid { display: none; }
+.hero-photo { box-shadow: 0 0 0 10px var(--accent-glow), 0 20px 50px var(--shadow-hover); }
+.btn-grad:hover { box-shadow: 0 8px 24px var(--shadow-hover); }
+.nav-cta, .btn-grad { color: #fff8e7; }
+
+section, footer { position: relative; z-index: 1; }
+#about, #experience, #contact { background: color-mix(in srgb, var(--bg2) 55%, transparent); }
+#skills, #projects, #credentials, #moments { background: transparent; }
+
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1002; pointer-events: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* Soft fog + autumn trees and drifting leaves */
+.page-fog {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(196,164,132,0.30), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 35%, rgba(110,26,43,0.10), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 50% 95%, rgba(196,164,132,0.26), transparent 70%);
+}
+[data-theme="dark"] .page-fog {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(160,69,58,0.20), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 35%, rgba(196,164,132,0.08), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 50% 95%, rgba(110,26,43,0.35), transparent 70%);
+}
+.page-flora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fall-tree {
+  position: absolute; bottom: -1%; width: min(320px, 32vw); opacity: 0.4;
+  transform-origin: 50% 100%; animation: treeSway 14s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(43,13,20,0.12));
+}
+.fall-tree.tree-left { left: -6%; }
+.fall-tree.tree-right { right: -7%; width: min(280px, 28vw); opacity: 0.34; animation-delay: -4s; animation-direction: reverse; }
+.fall-tree .trunk { fill: #3d1219; }
+.fall-tree .c-burg { fill: #6e1a2b; }
+.fall-tree .c-mocha { fill: #c4a484; }
+.fall-tree .c-rust { fill: #a0453a; }
+.fall-tree .c-amber { fill: #c4784a; }
+[data-theme="dark"] .fall-tree { opacity: 0.35; }
+[data-theme="dark"] .fall-tree .trunk { fill: #6e1a2b; }
+.fall-leaf {
+  position: absolute; top: -8%; width: 30px; height: 30px; opacity: 0;
+  animation: leafFall linear infinite; filter: drop-shadow(0 2px 3px rgba(43,13,20,0.15));
+}
+.fall-leaf.l1 { left: 6%; color: #6e1a2b; animation-duration: 14s; }
+.fall-leaf.l2 { left: 16%; color: #c4a484; width: 26px; height: 26px; animation-duration: 17s; animation-delay: -3s; }
+.fall-leaf.l3 { left: 74%; color: #a0453a; animation-duration: 15s; animation-delay: -7s; }
+.fall-leaf.l4 { left: 90%; color: #6e1a2b; width: 24px; height: 24px; animation-duration: 19s; animation-delay: -1s; }
+.fall-leaf.l5 { left: 40%; color: #c4784a; width: 22px; height: 22px; animation-duration: 20s; animation-delay: -11s; }
+.fall-leaf.l6 { left: 56%; color: #a0453a; animation-duration: 16s; animation-delay: -5s; }
+.fall-leaf.l7 { left: 26%; color: #8a3a4a; width: 22px; height: 22px; animation-duration: 18s; animation-delay: -14s; }
+.fall-leaf.l8 { left: 96%; color: #c4a484; width: 26px; height: 26px; animation-duration: 13s; animation-delay: -8s; }
+@keyframes treeSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+@keyframes leafFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.75; }
+  50% { transform: translate3d(40px, 55vh, 0) rotate(160deg); opacity: 0.65; }
+  100% { transform: translate3d(-20px, 110vh, 0) rotate(320deg); opacity: 0; }
+}
+@media (max-width: 900px) {
+  .fall-tree { width: min(160px, 36vw); opacity: 0.35; }
+  .fall-leaf.l5, .fall-leaf.l7 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fall-tree, .fall-leaf { animation: none !important; }
+  .fall-leaf { display: none; }
+}
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="page-fog" aria-hidden="true"></div>
+<div class="page-flora" aria-hidden="true">
+  <svg class="fall-tree tree-left" viewBox="0 0 240 320"><path class="trunk" d="M110 320C113 255 106 215 98 168l44 0c-8 47-14 87-12 152z"/><circle class="c-burg" cx="120" cy="108" r="72"/><circle class="c-rust" cx="64" cy="150" r="50"/><circle class="c-amber" cx="176" cy="148" r="52"/><circle class="c-mocha" cx="120" cy="170" r="46"/></svg>
+  <svg class="fall-tree tree-right" viewBox="0 0 240 320"><path class="trunk" d="M110 320C113 255 106 215 98 168l44 0c-8 47-14 87-12 152z"/><circle class="c-rust" cx="120" cy="108" r="72"/><circle class="c-mocha" cx="66" cy="152" r="50"/><circle class="c-burg" cx="174" cy="150" r="52"/><circle class="c-amber" cx="120" cy="172" r="46"/></svg>
+  <svg class="fall-leaf l1" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l2" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l3" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l4" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l5" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l6" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l7" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+  <svg class="fall-leaf l8" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C8 8 4 14 6 22c3 3 7 4 10 9 3-5 7-6 10-9 2-8-2-14-10-21z"/></svg>
+</div>
+
 <!-- NAV -->
 <nav>
-  <a href="#hero" class="nav-logo">LPG<span>.</span></a>
+  <a href="#hero" class="nav-logo">LP<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#research">Research</a></li>
-    <li><a href="#certifications">Certs</a></li>
     <li><a href="#blogs">Blogs</a></li>
-    <li><a href="#achievements">Awards</a></li>
-    <li><a href="GANDHAM_LAXMI_PRASANNA_12_12_2026.pdf" target="_blank">Resume</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Achievements</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeBtn" title="Toggle theme">☀️</button>
-    <a href="mailto:gandhamlaxmi19@gmail.com" class="nav-cta">Hire Me</a>
+    <button class="theme-toggle" id="themeBtn" title="Toggle theme">🌙</button>
+    <a href="GANDHAM_LAXMI_PRASANNA_12_12_2026.pdf" target="_blank" class="nav-cta">Resume</a>
   </div>
 </nav>
 
@@ -932,11 +964,13 @@ footer a { color: var(--accent); text-decoration: none; }
     <div class="about-grid reveal">
       <div class="about-text">
         <p class="section-tag">About Me</p>
-        <h2 class="section-heading">Engineering roots.<br>Data-driven decisions.</h2>
+        <h2 class="section-heading">Messy data,<br>made clear.</h2>
         <div class="divider"></div>
-        <p>I'm an <strong>Electrical and Electronics Engineering graduate</strong> who combines an engineering foundation with data analytics. I don't just clean data — I understand the operational and physical processes behind it, from power electronics and EV systems to enterprise project data.</p>
-        <p>I began on <strong>EcoSys</strong> as an Implementation Analyst Intern at <strong>Hexagon</strong> and now work as an <strong>Implementation Analyst at Octave</strong>, on client projects in Malaysia — validating data, workflows and configurations, testing REST APIs in Postman, and supporting migrations.</p>
-        <p>I complement this with projects in <strong>Python, SQL, and Power BI</strong>, building dashboards, predictive models, and data-driven reports that support real decisions. I'm equally comfortable in a code editor and a stakeholder meeting.</p>
+        <p class="about-lead">I love making messy data make sense and turning that clarity into decisions people can actually act on.</p>
+        <p>I'm an <strong>Implementation Analyst working with EcoSys Enterprise Project Performance Management (EPPM)</strong>. I build reports, dashboards, and workflow configurations that improve cost visibility and performance tracking, run testing and data validation to keep systems accurate, and support project controls — budgets, actuals, forecasts, and cost reporting.</p>
+        <p>Beyond my day-to-day role, I continuously upskill myself in <strong>SQL, Python, Excel, and Power BI</strong>, exploring new techniques and tools to sharpen how I work with data. I also write about SQL, Python, and data analytics on <strong>Medium</strong> — partly to reinforce my own learning, partly because I think good technical writing is underrated.</p>
+        <p>I'm an Electrical and Electronics Engineering graduate, and my research on deep learning-based MPPT control for EV solar systems was <a class="inline-link" href="https://link.springer.com/chapter/10.1007/978-981-95-0269-1_159" target="_blank" rel="noopener">published by Springer (ICCCEE 2024)</a>.</p>
+        <p>Always open to connecting with people working in data, PPM, or automation — or just talking shop about a tricky SQL problem.</p>
       </div>
       <div>
         <div class="highlight-cards">
@@ -952,13 +986,13 @@ footer a { color: var(--accent); text-decoration: none; }
           </div>
           <div class="highlight-card">
             <div class="hc-icon">📊</div>
-            <div class="hc-label">Specialization</div>
-            <div class="hc-value">Data Analytics & BI</div>
+            <div class="hc-label">Focus Areas</div>
+            <div class="hc-value">Data Analytics & Project Controls</div>
           </div>
           <div class="highlight-card">
             <div class="hc-icon">📝</div>
             <div class="hc-label">Published</div>
-            <div class="hc-value">Springer 2024 · JETIR 2025</div>
+            <div class="hc-value">Springer · 2024</div>
           </div>
           <div class="highlight-card">
             <div class="hc-icon">✍️</div>
@@ -977,8 +1011,8 @@ footer a { color: var(--accent); text-decoration: none; }
             <span class="counter-lbl">Tools & Platforms</span>
           </div>
           <div class="counter-stat">
-            <span class="counter-num" data-count="2">0</span>
-            <span class="counter-lbl">Research Papers</span>
+            <span class="counter-num" data-count="1">0</span>
+            <span class="counter-lbl">Research Paper</span>
           </div>
           <div class="counter-stat">
             <span class="counter-num" data-count="3">0</span>
@@ -1045,319 +1079,67 @@ footer a { color: var(--accent); text-decoration: none; }
 <section id="experience">
   <div class="section-inner">
     <p class="section-tag">Experience</p>
-    <h2 class="section-heading">Where I've worked.</h2>
+    <h2 class="section-heading">Professional Experience</h2>
     <div class="divider"></div>
-    <div class="timeline reveal">
-
-      <div class="tl-item">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-content">
-          <div class="tl-date">May 2026 — Present</div>
-          <div class="tl-role">Implementation Analyst — EcoSys</div>
-          <div class="tl-company">Octave · Sarawak, Malaysia</div>
-          <ul class="tl-list">
-            <li>Analyzed business requirements and validated data, workflows, and configurations through functional and end-to-end testing.</li>
-            <li>Tested REST APIs in Postman (GET/POST), validated responses, and documented findings for client sign-off.</li>
-            <li>Built an Excel VBA tool that exports reports from protected workbooks to client-ready PDFs with headers, logos, page numbers, and dynamic tables and images.</li>
-            <li>Fixed export errors, layout cut-offs, and sheet-protection issues without changing the report layout, and regression-tested the fixes.</li>
-            <li><strong>VIDA Project (Sep 2026):</strong> compared enterprise datasets and configurations across environments to identify data gaps, inconsistencies, and migration issues.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-content">
-          <div class="tl-date">July 2025 — April 2026</div>
-          <div class="tl-role">EcoSys Implementation Analyst Intern</div>
-          <div class="tl-company">Hexagon · Hyderabad, India</div>
-          <ul class="tl-list">
-            <li><strong>Shinseigiken, Japan (Mar–Apr 2026):</strong> validated project, budget, actuals, and estimate data through QA testing to improve data accuracy and system reliability.</li>
-            <li><strong>PWA Timesheets Configuration (Feb–Mar 2026):</strong> configured and tested timesheet workflows, supporting employee utilization tracking and resource reporting.</li>
-            <li><strong>EcoSys Implementation Exposure (Oct 2025–Feb 2026):</strong> hands-on training in configuration workflows, project performance tracking, and cost concepts (budget, actuals, estimates).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-content">
-          <div class="tl-date">2025 — Ongoing</div>
-          <div class="tl-role">Volunteer Content Writer</div>
-          <div class="tl-company">Indian Data Club (IDC)</div>
-          <ul class="tl-list">
-            <li>Authored blog series for IDC's 21 Days SQL Challenge — documenting daily SQL concepts, query walkthroughs, and learnings.</li>
-            <li>Wrote the official 30 Days of Python challenge blog, sharing a hands-on learning adventure with the IDC community.</li>
-            <li>Cover topics spanning Python, SQL, Power BI, AI tools, and career insights for early-career data professionals.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-content">
-          <div class="tl-date">2021 — 2025</div>
-          <div class="tl-role">Class Representative</div>
-          <div class="tl-company">Sreenidhi Institute of Science and Technology</div>
-          <ul class="tl-list">
-            <li>Acted as the primary liaison between faculty and 60+ students for 4 years.</li>
-            <li>Coordinated academic activities, event organization, and department communications.</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
+    <p class="board-intro">A roadmap of where I've studied and worked — hover a stop for the full story.</p>
+    <div class="roadmap reveal" id="roadmap"></div>
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- BOARD -->
 <section id="projects">
   <div class="section-inner">
-    <p class="section-tag">Projects</p>
-    <h2 class="section-heading">Things I've built.</h2>
+    <p class="section-tag">Pinned Up</p>
+    <h2 class="section-heading">The Board</h2>
     <div class="divider"></div>
-    <div class="projects-grid reveal">
-
-      <div class="project-card">
-        <div class="project-number">01</div>
-        <div class="project-type">ML · HR Analytics</div>
-        <div class="project-title">RetainIQ — Employee Attrition Intelligence System</div>
-        <p class="project-desc">Built a data pipeline with ETL, feature engineering, and ML classification (ROC-AUC 0.84), plus a Power BI dashboard highlighting attrition risk patterns among 187 employees to support data-driven workforce decisions.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span><span class="tech-tag">Power BI</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">HR Analytics</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/laxmiprasanna-gandham" target="_blank" class="proj-btn proj-btn-primary">GitHub →</a>
-        </div>
+    <p class="board-intro">Projects I've built, research I've published and things I've written, pinned up. Tap any note for the full story.</p>
+    <div class="board reveal">
+      <div class="board-panel panel-projects">
+        <h3 class="panel-title">Projects <span class="count" data-count-for="project"></span></h3>
+        <div class="notes" data-kind="project"></div>
       </div>
-
-      <div class="project-card">
-        <div class="project-number">02</div>
-        <div class="project-type">SQL · Business Intelligence</div>
-        <div class="project-title">Margin Lens — Retail Profitability & Sales Insights</div>
-        <p class="project-desc">Developed 10+ SQL queries for data preparation and profitability analysis, identifying a potential $100K+ profit recovery opportunity, and built a Power BI dashboard revealing discount-related profitability issues.</p>
-        <div class="project-tech">
-          <span class="tech-tag">SQL</span><span class="tech-tag">Power BI</span><span class="tech-tag">Retail Analytics</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/laxmiprasanna-gandham/margin-lens-retail-analysis" target="_blank" class="proj-btn proj-btn-primary">GitHub →</a>
-        </div>
+      <div class="board-panel panel-research" id="research">
+        <h3 class="panel-title">Research <span class="count" data-count-for="research"></span></h3>
+        <div class="notes" data-kind="research"></div>
       </div>
-
-      <div class="project-card">
-        <div class="project-number">03</div>
-        <div class="project-type">EV · Power Systems</div>
-        <div class="project-title">Wireless Power Transfer & Regenerative Braking for EVs</div>
-        <p class="project-desc">Simulated an EV with a BLDC motor that combines wireless power transfer, regenerative braking and a battery–supercapacitor hybrid storage system. The supercapacitor absorbs transient currents to reduce battery stress, while the control strategy holds a stable DC-link voltage.</p>
-        <div class="project-tech">
-          <span class="tech-tag">MATLAB Simulink</span><span class="tech-tag">Power Electronics</span><span class="tech-tag">EV Systems</span><span class="tech-tag">Energy Storage</span>
-        </div>
-        <div class="project-links">
-          <a href="https://jetir.org/papers/JETIR2505786.pdf" target="_blank" class="proj-btn proj-btn-primary">Read Paper →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-number">04</div>
-        <div class="project-type">Excel · Dashboards</div>
-        <div class="project-title">Sales Performance Dashboard</div>
-        <p class="project-desc">Developed an interactive Excel dashboard using lookup functions and data analysis techniques to track sales performance and present business insights.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Excel</span><span class="tech-tag">Lookups</span><span class="tech-tag">Dashboarding</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/laxmiprasanna-gandham/Sales-Performabce-Analysis-Dashboard-Excel" target="_blank" class="proj-btn proj-btn-primary">GitHub →</a>
-        </div>
+      <div class="board-panel panel-writing" id="blogs">
+        <h3 class="panel-title">Writing <span class="count" data-count-for="writing"></span></h3>
+        <div class="notes" data-kind="writing"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="research">
+<!-- CREDENTIALS & ACHIEVEMENTS -->
+<section id="credentials">
   <div class="section-inner">
-    <p class="section-tag">Research</p>
-    <h2 class="section-heading">Published work.</h2>
+    <p class="section-tag">Beyond the Board</p>
+    <h2 class="section-heading">Credentials &amp; Achievements</h2>
     <div class="divider"></div>
-    <div class="projects-grid research-grid reveal">
-      <div class="project-card">
-        <div class="project-type">Conference Paper · Springer · 2024</div>
-        <div class="project-title">Deep Learning Based MPPT Control for 200W PV Systems in EVs</div>
-        <p class="project-meta">International Conference on Computing, Communication and Electrical Engineering (ICCCEE) 2024</p>
-        <p class="project-desc">Designed a deep learning-based Maximum Power Point Tracking (MPPT) control system for 200W PV solar setups in electric vehicles. Presented at ICCCEE 2024 and published by Springer.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Deep Learning</span><span class="tech-tag">MATLAB</span><span class="tech-tag">PV Systems</span><span class="tech-tag">EV Tech</span>
-        </div>
-        <div class="project-links">
-          <a href="https://link.springer.com/chapter/10.1007/978-981-95-0269-1_159" target="_blank" class="proj-btn proj-btn-primary">Read Paper →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-type">Journal Paper · JETIR · May 2025</div>
-        <div class="project-title">Optimized Wireless Power Transfer and Energy Storage in Electric Vehicles Using Battery–Supercapacitor System</div>
-        <p class="project-meta">Journal of Emerging Technologies and Innovative Research (JETIR), Vol. 12, Issue 5 · Co-authored</p>
-        <p class="project-desc">Proposed an optimized control strategy integrating Wireless Power Transfer with a hybrid energy storage system (battery + supercapacitor) under regenerative braking. MATLAB/Simulink results show the supercapacitor absorbing transient currents, reducing battery stress and holding a stable DC-link voltage.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Wireless Power Transfer</span><span class="tech-tag">HESS</span><span class="tech-tag">Regenerative Braking</span><span class="tech-tag">MATLAB Simulink</span>
-        </div>
-        <div class="project-links">
-          <a href="https://jetir.org/papers/JETIR2505786.pdf" target="_blank" class="proj-btn proj-btn-primary">Read Paper →</a>
-        </div>
-      </div>
+    <p class="board-intro">Certifications and milestones along the way. Tap a plaque for the story.</p>
+    <div class="cred-panel reveal" id="certifications">
+      <h3 class="cred-title">Certifications <span class="count" data-count-for="cert"></span></h3>
+      <div class="plaques" data-kind="cert"></div>
+    </div>
+    <div class="cred-panel panel-achievements reveal" id="achievements">
+      <h3 class="cred-title">Achievements <span class="count" data-count-for="achievement"></span></h3>
+      <div class="plaques" data-kind="achievement"></div>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
+<!-- MOMENTS -->
+<section id="moments" hidden>
   <div class="section-inner">
-    <p class="section-tag">Certifications</p>
-    <h2 class="section-heading">Always learning.</h2>
+    <p class="section-tag">Along the Way</p>
+    <h2 class="section-heading">A Few Moments</h2>
     <div class="divider"></div>
-    <div class="certs-grid reveal">
-
-      <div class="cert-card">
-        <div class="cert-logo">DL</div>
-        <div>
-          <div class="cert-name">Data Analytics Job Simulation</div>
-          <div class="cert-issuer">Deloitte Australia · Forage</div>
-          <div class="cert-year">2026</div>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-logo">IBM</div>
-        <div>
-          <div class="cert-name">IBM watsonx.data Technical Essentials</div>
-          <div class="cert-issuer">IBM</div>
-          <div class="cert-year">2025</div>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-logo">CS</div>
-        <div>
-          <div class="cert-name">Data Analytics Essentials</div>
-          <div class="cert-issuer">Cisco Networking Academy</div>
-          <div class="cert-year">2025</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- BLOGS -->
-<section id="blogs">
-  <div class="section-inner">
-    <p class="section-tag">Writing</p>
-    <h2 class="section-heading">Thoughts & articles.</h2>
-    <div class="divider"></div>
-    <div class="blogs-grid reveal">
-
-      <a href="https://medium.com/@laxmiprasanna19/from-curiosity-to-clarity-a-sql-learning-journey-8407b03c5481" target="_blank" class="blog-card">
-        <div class="blog-tag">SQL · IDC Challenge</div>
-        <div class="blog-title">From Curiosity to Clarity — A SQL Learning Journey</div>
-        <p class="blog-excerpt">A continuation of the 21 Days SQL challenge — from foundational queries to complex insights, documented day by day at Indian Data Club.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-      <a href="https://medium.com/@laxmiprasanna19/12-days-of-sql-from-queries-to-insights-59ee00d8dba8" target="_blank" class="blog-card">
-        <div class="blog-tag">SQL · IDC Challenge</div>
-        <div class="blog-title">12 Days of SQL — From Queries to Insights</div>
-        <p class="blog-excerpt">Part of IDC's 21-day SQL challenge — turning curiosity into clarity and raw data into meaningful insights, one query at a time.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-      <a href="https://medium.com/@laxmiprasanna19/30-days-of-python-my-adventure-with-idc-eb98a721399c" target="_blank" class="blog-card">
-        <div class="blog-tag">Python · IDC Challenge</div>
-        <div class="blog-title">30 Days of Python: My Adventure with IDC</div>
-        <p class="blog-excerpt">A personal account of completing IDC's 30-day Python challenge — from basics to building real scripts, with honest reflections along the way.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-      <a href="https://medium.com/@laxmiprasanna19/learning-watsonx-data-my-gateway-to-analytics-3b5b608b9938" target="_blank" class="blog-card">
-        <div class="blog-tag">AI & Data · IBM</div>
-        <div class="blog-title">Learning watsonx.data: My Gateway to Analytics</div>
-        <p class="blog-excerpt">First-hand experience with IBM's watsonx.data platform — what it is, how it works, and what it opened up for my analytics learning journey.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-      <a href="https://medium.com/@laxmiprasanna19/your-linkedin-is-your-voice-a-students-guide-to-authentic-posting-a2d4f7155d8b" target="_blank" class="blog-card">
-        <div class="blog-tag">Career · Personal Branding</div>
-        <div class="blog-title">Your LinkedIn is Your Voice: A Student's Guide to Authentic Posting</div>
-        <p class="blog-excerpt">What to post, how to say it, and why it matters — even if you feel like a beginner. A practical guide for students building their professional presence.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-      <a href="https://medium.com/@laxmiprasanna19/why-you-should-join-idcs-21-days-sql-challenge-7476386b9f19" target="_blank" class="blog-card">
-        <div class="blog-tag">SQL · Community</div>
-        <div class="blog-title">Why You Should Join IDC's 21 Days SQL Challenge</div>
-        <p class="blog-excerpt">A compelling case for joining the community-driven SQL challenge — why structured learning with peers accelerates your analytics growth.</p>
-        <span class="blog-read">Read on Medium →</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="section-inner">
-    <p class="section-tag">Achievements</p>
-    <h2 class="section-heading">Milestones that matter.</h2>
-    <div class="divider"></div>
-    <div class="achievements-grid reveal">
-
-      <div class="achievement-card">
-        <div class="ach-icon">📄</div>
-        <div>
-          <div class="ach-title">Research Paper — Springer (2024)</div>
-          <div class="ach-desc">Published and presented at the International Conference on Computing, Communication and Electrical Engineering (ICCCEE). Paper indexed in Springer.</div>
-        </div>
-      </div>
-
-      <div class="achievement-card">
-        <div class="ach-icon">🏆</div>
-        <div>
-          <div class="ach-title">CGPA 9.05 / 10</div>
-          <div class="ach-desc">Maintained academic excellence throughout the B.Tech EEE program at Sreenidhi Institute of Science and Technology.</div>
-        </div>
-      </div>
-
-      <div class="achievement-card">
-        <div class="ach-icon">🎤</div>
-        <div>
-          <div class="ach-title">Conference Presenter</div>
-          <div class="ach-desc">Presented deep learning research to an international audience of engineers and academics at ICCCEE 2024.</div>
-        </div>
-      </div>
-
-      <div class="achievement-card">
-        <div class="ach-icon">👥</div>
-        <div>
-          <div class="ach-title">Class Representative — 4 Years</div>
-          <div class="ach-desc">Elected and re-elected as class representative for the full duration of B.Tech, demonstrating leadership and communication skills.</div>
-        </div>
-      </div>
-
-      <div class="achievement-card">
-        <div class="ach-icon">✍️</div>
-        <div>
-          <div class="ach-title">Volunteer Content Writer</div>
-          <div class="ach-desc">Contributing technical articles to the Indian Data Club community, building thought leadership in the analytics space.</div>
-        </div>
-      </div>
-
-      <div class="achievement-card">
-        <div class="ach-icon">🌐</div>
-        <div>
-          <div class="ach-title">Hands-on EcoSys Delivery</div>
-          <div class="ach-desc">Worked across EcoSys data validation, configuration testing, API checks and migration validation for client projects in Japan and Malaysia.</div>
-        </div>
-      </div>
-
+    <p class="board-intro">Some faces and places behind the resume.</p>
+    <div class="moments-wrap reveal">
+      <button type="button" class="moment-btn prev" aria-label="Previous">‹</button>
+      <div class="moments-track" id="momentsTrack"></div>
+      <button type="button" class="moment-btn next" aria-label="Next">›</button>
+      <div class="moment-dots" id="momentDots"></div>
     </div>
   </div>
 </section>
@@ -1367,11 +1149,20 @@ footer a { color: var(--accent); text-decoration: none; }
   <div class="section-inner">
     <div class="contact-grid reveal">
       <div class="contact-info">
-        <p class="section-tag">Contact</p>
-        <h2 class="section-heading">Let's connect.</h2>
-        <div class="divider"></div>
-        <p>Open to data analyst roles, digital transformation projects, analytics consulting, and research collaborations. I respond within 24 hours.</p>
+        <p class="section-tag">Get in Touch</p>
+        <h2 class="section-heading">Let's Connect</h2>
+        <p>I'm open to data analyst and implementation roles, analytics projects, and research collaborations. If you'd like to talk, I'd love to hear from you.</p>
+        <p class="contact-ask">What brings you here? Any of these opens an email to me.</p>
+        <div class="reason-chips">
+          <a class="reason-chip" href="mailto:gandhamlaxmi19@gmail.com?subject=Opportunity">💼 Opportunities</a>
+          <a class="reason-chip" href="mailto:gandhamlaxmi19@gmail.com?subject=Collaboration">🤝 Collaboration</a>
+          <a class="reason-chip" href="mailto:gandhamlaxmi19@gmail.com?subject=Hi%20Laxmi">👋 Just say hi</a>
+        </div>
+      </div>
 
+      <div class="find-card">
+        <span class="find-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></span>
+        <p class="find-title">Find me at</p>
         <a href="mailto:gandhamlaxmi19@gmail.com" class="contact-detail cd-email">
           <div class="cd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>
           <div>
@@ -1401,26 +1192,6 @@ footer a { color: var(--accent); text-decoration: none; }
           </div>
         </a>
       </div>
-
-      <div class="contact-form">
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" placeholder="Jane Smith">
-        </div>
-        <div class="form-group">
-          <label>Your Email</label>
-          <input type="email" placeholder="jane@company.com">
-        </div>
-        <div class="form-group">
-          <label>Subject</label>
-          <input type="text" placeholder="Opportunity / Collaboration / Question">
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea placeholder="Tell me about the role or project..."></textarea>
-        </div>
-        <a href="mailto:gandhamlaxmi19@gmail.com" class="btn-grad" style="display:inline-flex; width:100%; justify-content:center;">Send Message →</a>
-      </div>
     </div>
   </div>
 </section>
@@ -1430,18 +1201,29 @@ footer a { color: var(--accent); text-decoration: none; }
   <span>Built with precision · <a href="mailto:gandhamlaxmi19@gmail.com">gandhamlaxmi19@gmail.com</a></span>
 </footer>
 
+<div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" aria-label="Close">×</button>
+    <div id="noteModalBody"></div>
+  </div>
+</div>
+
 <script>
 // THEME TOGGLE
 const themeBtn = document.getElementById('themeBtn');
 const html = document.documentElement;
 themeBtn.addEventListener('click', () => {
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  themeBtn.textContent = isDark ? '🌙' : '☀️';
-  document.querySelector('nav').style.background = isDark
-    ? 'rgba(250,247,242,0.92)'
-    : 'rgba(15,13,11,0.85)';
+  const toDark = html.getAttribute('data-theme') !== 'dark';
+  html.setAttribute('data-theme', toDark ? 'dark' : 'light');
+  themeBtn.textContent = toDark ? '☀️' : '🌙';
 });
+
+// SCROLL PROGRESS
+const progressBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
 
 // TYPING ANIMATION
 const phrases = [
@@ -1513,13 +1295,259 @@ const counterObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.stats-row, .profile-stats').forEach(el => counterObserver.observe(el));
 
+// BOARD: notes + detail pop-up
+const NOTES = [
+  { kind: 'project', icon: '🧑‍💼', title: 'RetainIQ', sub: 'Employee Attrition Intelligence System', date: 'Apr 2026', label: 'Analytics Project',
+    badge: 'ROC-AUC 0.84', tags: ['Python', 'Power BI', 'ML', 'ETL'],
+    problem: 'Losing employees is costly, and HR teams often learn about it only after someone resigns. They need to see attrition risk early and understand the patterns behind it.',
+    did: ['Built a data pipeline covering ETL, feature engineering and machine learning classification.', 'Created a Power BI dashboard highlighting attrition risk patterns among 187 employees.'],
+    outcome: 'A classification model with a ROC-AUC of 0.84, plus a dashboard that supports data-driven workforce decisions.',
+    built: ['Python', 'Power BI', 'ETL', 'Feature Engineering', 'ML Classification'],
+    links: [{ text: 'GitHub profile →', href: 'https://github.com/laxmiprasanna-gandham' }] },
+  { kind: 'project', icon: '🛒', title: 'Margin Lens', sub: 'Retail Profitability & Sales Insights', date: 'Apr 2026', label: 'Analytics Project',
+    badge: '$100K+ profit recovery', tags: ['SQL', 'Power BI', 'Retail Analytics'],
+    problem: 'Sales can look healthy while discounts quietly eat into profit. The business needed to see exactly where margin was being lost.',
+    did: ['Developed 10+ SQL queries for data preparation and profitability analysis.', 'Built a Power BI dashboard revealing discount-related profitability issues and opportunities for improvement.'],
+    outcome: 'Identified a potential $100K+ profit recovery opportunity with actionable ways to improve margins.',
+    built: ['SQL', 'Power BI'],
+    links: [{ text: 'GitHub repo →', href: 'https://github.com/laxmiprasanna-gandham/margin-lens-retail-analysis' }] },
+  { kind: 'project', icon: '📊', title: 'Sales Performance Dashboard', sub: 'Interactive Excel dashboard', date: 'Mar 2026', label: 'Analytics Project',
+    tags: ['Excel', 'Lookups', 'Dashboards'],
+    problem: 'Sales data spread across tables is hard to read at a glance, which slows down decisions.',
+    did: ['Built an interactive Excel dashboard using lookup functions and data analysis techniques.', 'Tracked sales performance and presented business insights in one view.'],
+    outcome: 'An interactive dashboard that makes sales performance easy to track and explain.',
+    built: ['Excel', 'Lookup Functions', 'Dashboards'],
+    links: [{ text: 'GitHub repo →', href: 'https://github.com/laxmiprasanna-gandham/Sales-Performabce-Analysis-Dashboard-Excel' }] },
+  { kind: 'project', icon: '📈', title: 'Deloitte Data Analytics Simulation', sub: 'Forage virtual job simulation', date: 'Apr 2026', label: 'Job Simulation',
+    badge: 'Deloitte Australia', tags: ['Data Analysis', 'Data Visualization'],
+    problem: 'A simulated Deloitte Australia analytics engagement: turn raw data into insights a client can act on.',
+    did: ['Worked through hands-on data analysis tasks in a consulting-style virtual job simulation.', 'Used data visualization tools to present findings clearly.'],
+    outcome: 'Completed the Deloitte Australia Data Analytics Job Simulation on Forage (credential issued Apr 2026).',
+    built: ['Data Analysis', 'Data Visualization Tools'] },
+  { kind: 'project', icon: '🔋', title: 'Wireless Power Transfer & Regenerative Braking', sub: 'EV energy storage simulation', date: '2025', label: 'EV · Power Systems',
+    badge: 'MATLAB/Simulink simulation', tags: ['MATLAB Simulink', 'EV Systems', 'Energy Storage'],
+    problem: 'Electric vehicles face long charging times and inefficient energy use, especially in stop-and-go city driving.',
+    did: ['Simulated an EV with a BLDC motor in MATLAB/Simulink.', 'Integrated wireless power transfer, regenerative braking and a battery–supercapacitor hybrid energy storage system.'],
+    outcome: 'The supercapacitor absorbs transient currents, reducing battery stress, while the control strategy holds a stable DC-link voltage.',
+    built: ['MATLAB/Simulink', 'BLDC Motor', 'Hybrid Energy Storage', 'Power Electronics'],
+    links: [{ text: 'Read the paper →', href: 'https://jetir.org/papers/JETIR2505786.pdf' }] },
+
+  { kind: 'research', icon: '📖', title: 'Deep Learning Based MPPT Control for PV Systems in EVs', full: 'Deep Learning Based MPPT Control for 200W PV Systems in EVs', sub: 'Springer · ICCCEE 2024', date: '2024', label: 'Conference Paper',
+    badge: 'Springer 2024', tags: ['Deep Learning', 'PV Systems', 'EV Tech'],
+    problem: 'Photovoltaic systems in electric vehicles need to keep extracting maximum power as sunlight conditions change.',
+    did: ['Designed a deep learning-based Maximum Power Point Tracking (MPPT) control for 200W PV systems in electric vehicles.', 'Presented at the International Conference on Computing, Communication and Electrical Engineering (ICCCEE) 2024.'],
+    outcome: 'Published by Springer.',
+    built: ['Deep Learning', 'MATLAB', 'PV Systems', 'EV Technology'],
+    links: [{ text: 'Read the paper →', href: 'https://link.springer.com/chapter/10.1007/978-981-95-0269-1_159' }] },
+
+  { kind: 'writing', icon: '✍️', title: 'From Curiosity to Clarity — A SQL Learning Journey', sub: 'Medium', date: 'Dec 2025', label: 'Article', tags: ['SQL', 'Data Analytics', 'CTEs'],
+    about: 'Days 13–21 of the 21 Days of SQL challenge: joins, subqueries, UNION, window functions and CTEs, with a pizza analytics mini project and an SQL murder-mystery capstone, documented at Indian Data Club.',
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/from-curiosity-to-clarity-a-sql-learning-journey-8407b03c5481' }] },
+  { kind: 'writing', icon: '✍️', title: '12 Days of SQL — From Queries to Insights', sub: 'Medium', date: 'Nov 2025', label: 'Article', tags: ['SQL', 'Learning'],
+    about: 'The first half of the 21 Days of SQL challenge at Indian Data Club: querying essentials, filtering, aggregation, data manipulation and conditional logic.',
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/12-days-of-sql-from-queries-to-insights-59ee00d8dba8' }] },
+  { kind: 'writing', icon: '✍️', title: "Why You Should Join IDC's 21 Days SQL Challenge", sub: 'Medium', date: 'Nov 2025', label: 'Article', tags: ['SQL', 'Community'],
+    about: 'A case for joining the community-driven SQL challenge, and why learning with peers helps you grow faster in analytics.',
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/why-you-should-join-idcs-21-days-sql-challenge-7476386b9f19' }] },
+  { kind: 'writing', icon: '✍️', title: "Your LinkedIn is Your Voice: A Student's Guide to Authentic Posting", sub: 'Medium', date: 'Jul 2025', label: 'Article', tags: ['Career', 'LinkedIn'],
+    about: 'A practical guide for students on what to post on LinkedIn, how to say it and why it matters, even as a beginner.',
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/your-linkedin-is-your-voice-a-students-guide-to-authentic-posting-a2d4f7155d8b' }] },
+  { kind: 'writing', icon: '✍️', title: '30 Days of Python: My Adventure with IDC', sub: 'Medium', date: 'Jul 2025', label: 'Article', tags: ['Python', 'Learning'],
+    about: "A personal account of completing Indian Data Club's 30-day Python challenge.",
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/30-days-of-python-my-adventure-with-idc-eb98a721399c' }] },
+  { kind: 'writing', icon: '✍️', title: 'Real Stories, Real Emotions: What I Learnt from Sudha Murthy', sub: 'Medium', date: 'Jun 2025', label: 'Article', tags: ['Reflection', 'Learning'],
+    about: "Takeaways from Sudha Murthy's stories, as a personal reflection.",
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/real-stories-real-emotions-what-i-learnt-from-sudha-murthy-262047556aa1' }] },
+  { kind: 'writing', icon: '✍️', title: 'Learning watsonx.data: My Gateway to Analytics', sub: 'Medium', date: 'May 2025', label: 'Article', tags: ['IBM watsonx', 'Data Lakehouse', 'Data Analytics'],
+    about: 'My first-hand experience with IBM watsonx.data: what it is and how it opened up my analytics learning journey.',
+    links: [{ text: 'Read on Medium →', href: 'https://medium.com/@laxmiprasanna19/learning-watsonx-data-my-gateway-to-analytics-3b5b608b9938' }] }
+];
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const chips = (arr) => '<div class="chip-row">' + arr.map((t) => '<span class="chip">' + esc(t) + '</span>').join('') + '</div>';
+
+['project', 'research', 'writing'].forEach((kind) => {
+  const list = NOTES.filter((n) => n.kind === kind);
+  document.querySelector('[data-count-for="' + kind + '"]').textContent = list.length;
+  document.querySelector('.notes[data-kind="' + kind + '"]').innerHTML = list.map((n) => {
+    const i = NOTES.indexOf(n);
+    return '<button type="button" class="note" data-i="' + i + '" aria-haspopup="dialog">' +
+      '<div class="note-icon">' + n.icon + '</div>' +
+      '<div class="note-title">' + esc(n.title) + '</div>' +
+      '<div class="note-sub">' + esc(n.sub) + '</div>' +
+      '<div class="note-hint">' + (kind === 'project' ? 'Tap for full story →' : 'Tap for details →') + '</div></button>';
+  }).join('');
+});
+
+const backdrop = document.getElementById('noteModal');
+const modalBody = document.getElementById('noteModalBody');
+let lastTrigger = null;
+
+function renderNote(n, num) {
+  let h = '<div class="modal-eyebrow">' + String(num).padStart(2, '0') + ' · ' + esc(n.label) + '</div>';
+  if (n.badge) h += '<div class="modal-badge">' + esc(n.badge) + '</div>';
+  h += '<h3 id="noteModalTitle">' + esc(n.full || n.title) + '</h3>';
+  h += '<div class="modal-sub">' + esc(n.sub) + ' · ' + esc(n.date) + '</div>' + chips(n.tags);
+  if (n.about) h += '<h4>What it covers</h4><p class="body">' + esc(n.about) + '</p>';
+  if (n.problem) h += '<h4>The problem</h4><p class="body">' + esc(n.problem) + '</p>';
+  if (n.did) h += '<h4>What I did</h4><ul>' + n.did.map((d) => '<li>' + esc(d) + '</li>').join('') + '</ul>';
+  if (n.outcome) h += '<h4>Outcome</h4><p class="body">' + esc(n.outcome) + '</p>';
+  if (n.built) h += '<h4>Built with</h4>' + chips(n.built);
+  if (n.links) h += '<div class="modal-links">' + n.links.map((l) => '<a class="modal-link" target="_blank" rel="noopener" href="' + esc(l.href) + '">' + esc(l.text) + '</a>').join('') + '</div>';
+  return h;
+}
+
+function openNote(i, trigger) {
+  const n = NOTES[i];
+  const num = NOTES.filter((x) => x.kind === n.kind).indexOf(n) + 1;
+  modalBody.innerHTML = renderNote(n, num);
+  lastTrigger = trigger;
+  backdrop.classList.add('open');
+  document.body.classList.add('modal-open');
+  backdrop.querySelector('.modal').scrollTop = 0;
+  backdrop.querySelector('.modal-close').focus();
+}
+
+function closeNote() {
+  backdrop.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  if (lastTrigger) lastTrigger.focus();
+}
+
+document.querySelector('.board').addEventListener('click', (e) => {
+  const note = e.target.closest('.note');
+  if (note) openNote(Number(note.dataset.i), note);
+});
+backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeNote(); });
+backdrop.querySelector('.modal-close').addEventListener('click', closeNote);
+document.addEventListener('keydown', (e) => {
+  if (!backdrop.classList.contains('open')) return;
+  if (e.key === 'Escape') closeNote();
+  if (e.key === 'Tab') {
+    const f = backdrop.querySelectorAll('a[href], button');
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+// EXPERIENCE ROADMAP
+const STOPS = [
+  { pill: '2021–25', icon: '🎓', role: 'B.Tech, Electrical & Electronics Engineering', org: 'Sreenidhi Institute of Science & Technology', when: '2021 – 2025 · CGPA 9.05 / 10',
+    bullets: ['Published a deep learning-based MPPT control paper at ICCCEE 2024 (Springer).', '3rd Prize, Project 360 Challenge, with Team VIDHURA (Nov 2024).', '<strong>Class Representative</strong> for 4 years, liaison between faculty and 60+ students.'] },
+  { pill: "Jul '25", icon: 'HX', role: 'EcoSys Implementation Analyst Intern', org: 'Hexagon', when: 'Jul 2025 – Apr 2026',
+    bullets: ['<strong>Shinseigiken, Japan (Mar–Apr 2026):</strong> validated project, budget, actuals and estimate data through QA testing.', '<strong>PWA Timesheets (Feb–Mar 2026):</strong> configured and tested timesheet workflows for utilization tracking and resource reporting.', '<strong>EcoSys exposure (Oct 2025–Feb 2026):</strong> configuration workflows, project performance tracking and cost concepts.'] },
+  { pill: '2025–Now', icon: 'IDC', role: 'Volunteer Content Writer', org: 'Indian Data Club', when: '2025 – Ongoing',
+    bullets: ["Wrote the blog series for IDC's 21 Days SQL Challenge.", 'Wrote the 30 Days of Python challenge blog.', 'Cover SQL, Python, Power BI, AI tools and careers in data for early-career professionals.'] },
+  { pill: "May '26", icon: 'OC', role: 'Implementation Analyst – EcoSys', org: 'Octave', when: 'May 2026 – Present · Sarawak, Malaysia',
+    bullets: ['Validated data, workflows and configurations through functional and end-to-end testing.', 'Tested REST APIs in Postman (GET/POST) and documented findings for client sign-off.', 'Built an Excel VBA tool that exports protected-workbook reports to client-ready PDFs.', '<strong>VIDA Project (Sep 2026):</strong> compared datasets and configurations across environments to find gaps and migration issues.'] }
+];
+document.getElementById('roadmap').innerHTML = STOPS.map((s, i) => {
+  const logo = s.logo ? '<div class="rm-logo"><img src="' + esc(s.logo) + '" alt=""></div>' : '<div class="rm-logo">' + esc(s.icon) + '</div>';
+  return '<div class="rm-stop ' + (i % 2 === 0 ? 'up' : 'down') + '" tabindex="0" aria-label="' + esc(s.role + ', ' + s.org) + '">' +
+    '<div class="rm-label">' + logo + '<div class="rm-role">' + esc(s.role) + '</div><div class="rm-org">' + esc(s.org) + '</div><div class="rm-hint">Tap for details</div></div>' +
+    '<span class="rm-pill">' + esc(s.pill) + '</span>' +
+    '<div class="rm-card">' + logo + '<div class="rm-card-role">' + esc(s.role) + '</div><div class="rm-card-org">' + esc(s.org) + '</div>' +
+    '<div class="rm-card-when">' + esc(s.when) + '</div><ul>' + s.bullets.map((b) => '<li>' + b + '</li>').join('') + '</ul></div></div>';
+}).join('');
+document.querySelectorAll('.rm-stop').forEach((stop) => {
+  stop.addEventListener('click', () => {
+    const open = !stop.classList.contains('open');
+    document.querySelectorAll('.rm-stop.open').forEach((x) => x.classList.remove('open'));
+    if (open) stop.classList.add('open');
+  });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.rm-stop')) document.querySelectorAll('.rm-stop.open').forEach((x) => x.classList.remove('open')); });
+
+// CREDENTIALS: expandable plaques
+const CREDS = [
+  { kind: 'cert', initials: 'DL', title: 'Deloitte Data Analytics Job Simulation', meta: 'Deloitte Australia · Forage · Issued Apr 2026',
+    desc: 'Virtual job simulation in data analytics: completed hands-on data analysis and data visualization tasks as in a consulting engagement. Credential ID: hvNZy5ws6qzHihXFu.' },
+  { kind: 'cert', img: 'assets/certs/mckinsey.png', title: 'McKinsey.org Forward Program', meta: 'McKinsey.org · Issued Jul 2025',
+    desc: 'Completed the McKinsey.org Forward learning program on practical skills for the future of work: structured problem-solving, effective communication and adaptable habits.',
+    link: 'https://www.credly.com/badges/c9c29aab-a546-476a-9be8-91ffab7ae5b1' },
+  { kind: 'cert', img: 'assets/certs/cisco.png', title: 'Data Analytics Essentials', meta: 'Cisco · Issued Jun 2025',
+    desc: 'Student-level credential covering how the data analytics process creates value, preparing and analyzing data with basic statistics, with hands-on work in Excel, SQL and Tableau.',
+    link: 'https://www.credly.com/badges/12734fe9-e0c2-4f30-9c13-31e5b7bd8cb9' },
+  { kind: 'cert', img: 'assets/certs/ibm.png', title: 'IBM watsonx.data Technical Essentials', meta: 'IBM · Issued May 2025',
+    desc: 'Covers data in analytics, machine learning and generative AI, the limits of warehouses and lakes, and the open data lakehouse architecture behind watsonx.data.',
+    link: 'https://www.credly.com/badges/a1eb6de0-084e-4e89-a48d-e6007c9504ab' },
+
+  { kind: 'achievement', icon: '📄', title: 'Published Researcher', meta: 'Springer · ICCCEE 2024',
+    desc: 'Published and presented a deep learning-based MPPT control paper at the International Conference on Computing, Communication and Electrical Engineering (ICCCEE) 2024, published by Springer.' },
+  { kind: 'achievement', icon: '🥉', title: '3rd Prize — Project 360 Challenge', meta: 'Team VIDHURA · Centle India × SNIST · Nov 2024',
+    desc: 'Secured 3rd prize in the Project 360 Challenge, organized by Centle India in collaboration with SNIST. Our YouTube Transcript Summarizer turns lengthy video transcripts into concise, meaningful notes to make learning faster and more accessible.' },
+  { kind: 'achievement', icon: '🏆', title: 'CGPA 9.05 / 10', meta: 'B.Tech EEE · Sreenidhi Institute of Science & Technology',
+    desc: 'Maintained academic excellence throughout the B.Tech program in Electrical & Electronics Engineering.' },
+  { kind: 'achievement', icon: '🎤', title: 'Conference Presenter', meta: 'ICCCEE 2024',
+    desc: 'Presented deep learning research to an international audience of engineers and academics.' },
+  { kind: 'achievement', icon: '👥', title: 'Class Representative — 4 Years', meta: 'Sreenidhi Institute of Science & Technology · 2021 – 2025',
+    desc: 'Primary liaison between faculty and 60+ students for four years, coordinating academic activities, events and department communications.' },
+  { kind: 'achievement', icon: '✍️', title: 'Volunteer Content Writer', meta: 'Indian Data Club · 2025 – Ongoing',
+    desc: 'Writing technical articles and challenge blogs for the Indian Data Club community on SQL, Python, Power BI and careers in data.' },
+  { kind: 'achievement', icon: '🌐', title: 'Hands-on EcoSys Delivery', meta: 'Hexagon · Octave · Japan & Malaysia',
+    desc: 'Worked across EcoSys data validation, configuration testing, API checks and migration validation for client projects in Japan and Malaysia.' }
+];
+
+['cert', 'achievement'].forEach((kind) => {
+  const list = CREDS.filter((c) => c.kind === kind);
+  document.querySelector('[data-count-for="' + kind + '"]').textContent = list.length;
+  document.querySelector('.plaques[data-kind="' + kind + '"]').innerHTML = list.map((c) => {
+    const logo = c.img
+      ? '<div class="plaque-logo"><img src="' + esc(c.img) + '" alt="" loading="lazy"></div>'
+      : c.initials ? '<div class="plaque-logo text">' + esc(c.initials) + '</div>' : '<div class="plaque-logo">' + c.icon + '</div>';
+    return '<div class="plaque" role="button" tabindex="0" aria-expanded="false">' + logo +
+      '<div class="plaque-title">' + esc(c.title) + '</div>' +
+      '<div class="plaque-more"><div class="plaque-meta">' + esc(c.meta) + '</div><p class="plaque-desc">' + esc(c.desc) + '</p>' +
+      (c.link ? '<a class="plaque-link" target="_blank" rel="noopener" href="' + esc(c.link) + '">📄 View Certificate</a>' : '') + '</div></div>';
+  }).join('');
+});
+
+function togglePlaque(el) {
+  const open = !el.classList.contains('open');
+  el.closest('.plaques').querySelectorAll('.plaque.open').forEach((p) => { p.classList.remove('open'); p.setAttribute('aria-expanded', 'false'); });
+  if (open) { el.classList.add('open'); el.setAttribute('aria-expanded', 'true'); }
+}
+document.querySelectorAll('.plaques').forEach((box) => {
+  box.addEventListener('click', (e) => { if (!e.target.closest('a')) { const p = e.target.closest('.plaque'); if (p) togglePlaque(p); } });
+  box.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('plaque')) { e.preventDefault(); togglePlaque(e.target); }
+  });
+});
+
+// MOMENTS: add photos to the portfolio's "moments" folder and list them here
+const MOMENTS = [
+  // { src: 'moments/example.jpg', alt: 'Short description' },
+];
+if (MOMENTS.length) {
+  const track = document.getElementById('momentsTrack');
+  const dots = document.getElementById('momentDots');
+  document.getElementById('moments').hidden = false;
+  track.innerHTML = MOMENTS.map((m) => '<figure class="moment"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy"></figure>').join('');
+  dots.innerHTML = MOMENTS.map((_, i) => '<button type="button" aria-label="Photo ' + (i + 1) + '"></button>').join('');
+  const items = [...track.children];
+  const setActive = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    items.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+    [...dots.children].forEach((b, i) => b.classList.toggle('active', i === best));
+  };
+  const goTo = (i) => items[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  [...dots.children].forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+  const step = (dir) => track.scrollBy({ left: dir * (items[0].offsetWidth + 24), behavior: 'smooth' });
+  document.querySelector('.moment-btn.prev').addEventListener('click', () => step(-1));
+  document.querySelector('.moment-btn.next').addEventListener('click', () => step(1));
+  track.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+}
+
 // ACTIVE NAV HIGHLIGHT
-const sections = document.querySelectorAll('section[id]');
+const sections = document.querySelectorAll('section[id], .board-panel[id], .cred-panel[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    if (s.getBoundingClientRect().top <= 120) current = s.getAttribute('id');
   });
   navLinks.forEach(a => {
     a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
