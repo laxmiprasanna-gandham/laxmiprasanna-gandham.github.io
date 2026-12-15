@@ -458,7 +458,7 @@ section { padding: 6rem 6%; }
 
 /* EXPERIENCE ROADMAP */
 #experience { background: var(--bg2); }
-.roadmap { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 680px; margin-top: 1rem; --pill: #3d1219; --pill-text: #fff8e7; --org-low: #b0906c; }
+.roadmap { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 780px; margin-top: 1rem; margin-bottom: 1.5rem; --pill: #3d1219; --pill-text: #fff8e7; --org-low: #b0906c; }
 [data-theme="dark"] .roadmap { --pill: #a0453a; --org-low: #d9b48f; }
 .roadmap::before {
   content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px;
@@ -489,7 +489,7 @@ section { padding: 6rem 6%; }
 .rm-stop.down .rm-org { color: var(--org-low); }
 .rm-hint { margin-top: 0.4rem; font-size: 0.76rem; font-style: italic; color: var(--text3); }
 .rm-card {
-  position: absolute; z-index: 5; left: 50%; width: 340px; padding: 1.3rem 1.4rem 1.2rem;
+  position: absolute; z-index: 5; left: 50%; width: 390px; padding: 1.3rem 1.4rem 1.2rem;
   background: var(--bg3); border-radius: 16px; box-shadow: 0 18px 44px var(--shadow-hover);
   opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
@@ -517,6 +517,8 @@ section { padding: 6rem 6%; }
 .rm-card li { position: relative; padding: 0.18rem 0 0.18rem 1.1rem; font-size: 0.84rem; line-height: 1.55; color: var(--text2); }
 .rm-card li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .rm-card li strong { color: var(--text); font-weight: 600; }
+.rm-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed var(--border-accent); }
+.rm-skills span { font-size: 0.72rem; font-weight: 600; padding: 0.22rem 0.65rem; border-radius: 999px; color: var(--text); background: var(--accent-glow); border: 1px solid var(--border-accent); }
 @media (max-width: 900px) {
   .roadmap { display: flex; flex-direction: column; height: auto; gap: 1.6rem; padding-left: 1.6rem; }
   .roadmap::before { left: 0.45rem; right: auto; top: 0; bottom: 0; width: 3px; height: auto; margin: 0; background: linear-gradient(#6e1a2b, #c4a484); }
@@ -655,6 +657,10 @@ body.modal-open { overflow: hidden; }
 .plaque:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .plaque::after { content: ''; position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--plaque-accent); opacity: 0.55; }
 .plaque.open { width: 310px; }
+.plaque-preview { display: none; margin-top: 0.9rem; border: 1px solid var(--border-accent); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 4px 12px var(--shadow-hover); }
+.plaque.open .plaque-preview { display: block; }
+.plaque-preview img { display: block; width: 100%; height: auto; transition: transform 0.25s; }
+.plaque-preview:hover img { transform: scale(1.03); }
 .plaque-logo {
   display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 0.8rem; overflow: hidden;
   border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--border-accent); font-size: 1.4rem;
@@ -1318,12 +1324,6 @@ const NOTES = [
     outcome: 'An interactive dashboard that makes sales performance easy to track and explain.',
     built: ['Excel', 'Lookup Functions', 'Dashboards'],
     links: [{ text: 'GitHub repo →', href: 'https://github.com/laxmiprasanna-gandham/Sales-Performabce-Analysis-Dashboard-Excel' }] },
-  { kind: 'project', icon: '📈', title: 'Deloitte Data Analytics Simulation', sub: 'Forage virtual job simulation', date: 'Apr 2026', label: 'Job Simulation',
-    badge: 'Deloitte Australia', tags: ['Data Analysis', 'Data Visualization'],
-    problem: 'A simulated Deloitte Australia analytics engagement: turn raw data into insights a client can act on.',
-    did: ['Worked through hands-on data analysis tasks in a consulting-style virtual job simulation.', 'Used data visualization tools to present findings clearly.'],
-    outcome: 'Completed the Deloitte Australia Data Analytics Job Simulation on Forage (credential issued Apr 2026).',
-    built: ['Data Analysis', 'Data Visualization Tools'] },
   { kind: 'project', icon: '🔋', title: 'Wireless Power Transfer & Regenerative Braking', sub: 'EV energy storage simulation', date: '2025', label: 'EV · Power Systems',
     badge: 'MATLAB/Simulink simulation', tags: ['MATLAB Simulink', 'EV Systems', 'Energy Storage'],
     problem: 'Electric vehicles face long charging times and inefficient energy use, especially in stop-and-go city driving.',
@@ -1434,13 +1434,17 @@ document.addEventListener('keydown', (e) => {
 // EXPERIENCE ROADMAP
 const STOPS = [
   { pill: '2021–25', icon: '🎓', role: 'B.Tech, Electrical & Electronics Engineering', org: 'Sreenidhi Institute of Science & Technology', when: '2021 – 2025 · CGPA 9.05 / 10',
-    bullets: ['Published a deep learning-based MPPT control paper at ICCCEE 2024 (Springer).', '3rd Prize, Project 360 Challenge, with Team VIDHURA (Nov 2024).', '<strong>Class Representative</strong> for 4 years, liaison between faculty and 60+ students.'] },
+    bullets: ['Published research on deep learning-based power tracking for EV solar systems (Springer, ICCCEE 2024).', 'Won 3rd Prize in an industry-organized innovation challenge, building a YouTube transcript summarizer with a team.', 'Served as Class Representative for four years, leading communication between faculty and 60+ students.'],
+    skills: ['Research', 'MATLAB / Simulink', 'Leadership', 'Teamwork'] },
   { pill: "Jul '25", icon: 'HX', role: 'EcoSys Implementation Analyst Intern', org: 'Hexagon', when: 'Jul 2025 – Apr 2026',
-    bullets: ['<strong>Shinseigiken, Japan (Mar–Apr 2026):</strong> validated project, budget, actuals and estimate data through QA testing.', '<strong>PWA Timesheets (Feb–Mar 2026):</strong> configured and tested timesheet workflows for utilization tracking and resource reporting.', '<strong>EcoSys exposure (Oct 2025–Feb 2026):</strong> configuration workflows, project performance tracking and cost concepts.'] },
+    bullets: ['Validated project, budget, actuals and estimate data through structured QA testing, improving data accuracy and system reliability.', 'Configured and tested timesheet workflows that supported utilization tracking and resource reporting.', 'Built a working grasp of cost management: budgets, actuals, estimates and project performance tracking.', 'Supported an implementation for an international client.'],
+    skills: ['Data Validation', 'QA Testing', 'Workflow Configuration', 'Cost Reporting'] },
   { pill: '2025–Now', icon: 'IDC', role: 'Volunteer Content Writer', org: 'Indian Data Club', when: '2025 – Ongoing',
-    bullets: ["Wrote the blog series for IDC's 21 Days SQL Challenge.", 'Wrote the 30 Days of Python challenge blog.', 'Cover SQL, Python, Power BI, AI tools and careers in data for early-career professionals.'] },
-  { pill: "May '26", icon: 'OC', role: 'Implementation Analyst – EcoSys', org: 'Octave', when: 'May 2026 – Present · Sarawak, Malaysia',
-    bullets: ['Validated data, workflows and configurations through functional and end-to-end testing.', 'Tested REST APIs in Postman (GET/POST) and documented findings for client sign-off.', 'Built an Excel VBA tool that exports protected-workbook reports to client-ready PDFs.', '<strong>VIDA Project (Sep 2026):</strong> compared datasets and configurations across environments to find gaps and migration issues.'] }
+    bullets: ['Write technical articles and challenge guides on SQL, Python and data analytics for a learning community.', 'Turn complex concepts into clear, practical walkthroughs for early-career data professionals.'],
+    skills: ['Technical Writing', 'SQL', 'Python', 'Community'] },
+  { pill: "May '26", icon: 'OC', role: 'Implementation Analyst – EcoSys', org: 'Octave', when: 'May 2026 – Present · Malaysia',
+    bullets: ['Translate business requirements into validated configurations, workflows and reports through functional and end-to-end testing.', 'Test and validate REST APIs in Postman and document findings for client sign-off.', 'Automate client reporting with Excel VBA, exporting protected workbooks to polished, branded PDFs and resolving layout and protection issues.', 'Reconcile datasets and configurations across environments to surface data gaps and migration issues, supporting consistent reporting.'],
+    skills: ['EcoSys EPPM', 'Data Validation', 'API Testing', 'Excel VBA', 'Migration Support'] }
 ];
 document.getElementById('roadmap').innerHTML = STOPS.map((s, i) => {
   const logo = s.logo ? '<div class="rm-logo"><img src="' + esc(s.logo) + '" alt=""></div>' : '<div class="rm-logo">' + esc(s.icon) + '</div>';
@@ -1448,7 +1452,8 @@ document.getElementById('roadmap').innerHTML = STOPS.map((s, i) => {
     '<div class="rm-label">' + logo + '<div class="rm-role">' + esc(s.role) + '</div><div class="rm-org">' + esc(s.org) + '</div><div class="rm-hint">Tap for details</div></div>' +
     '<span class="rm-pill">' + esc(s.pill) + '</span>' +
     '<div class="rm-card">' + logo + '<div class="rm-card-role">' + esc(s.role) + '</div><div class="rm-card-org">' + esc(s.org) + '</div>' +
-    '<div class="rm-card-when">' + esc(s.when) + '</div><ul>' + s.bullets.map((b) => '<li>' + b + '</li>').join('') + '</ul></div></div>';
+    '<div class="rm-card-when">' + esc(s.when) + '</div><ul>' + s.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+    '<div class="rm-skills">' + s.skills.map((k) => '<span>' + esc(k) + '</span>').join('') + '</div></div></div>';
 }).join('');
 document.querySelectorAll('.rm-stop').forEach((stop) => {
   stop.addEventListener('click', () => {
@@ -1461,11 +1466,12 @@ document.addEventListener('click', (e) => { if (!e.target.closest('.rm-stop')) d
 
 // CREDENTIALS: expandable plaques
 const CREDS = [
-  { kind: 'cert', initials: 'DL', title: 'Deloitte Data Analytics Job Simulation', meta: 'Deloitte Australia · Forage · Issued Apr 2026',
-    desc: 'Virtual job simulation in data analytics: completed hands-on data analysis and data visualization tasks as in a consulting engagement. Credential ID: hvNZy5ws6qzHihXFu.' },
+  { kind: 'cert', initials: 'DL', title: 'Deloitte Data Analytics Job Simulation', meta: 'Deloitte Australia · Forage · Completed Apr 6, 2026',
+    desc: 'Certificate of Completion for practical tasks in data analysis and forensic technology (Feb 2025 – Apr 2026), issued by Forage on behalf of Deloitte. User verification code: hvNZy5ws6qzHihXFu.',
+    preview: 'assets/certs/deloitte-certificate.png' },
   { kind: 'cert', img: 'assets/certs/mckinsey.png', title: 'McKinsey.org Forward Program', meta: 'McKinsey.org · Issued Jul 2025',
     desc: 'Completed the McKinsey.org Forward learning program on practical skills for the future of work: structured problem-solving, effective communication and adaptable habits.',
-    link: 'https://www.credly.com/badges/c9c29aab-a546-476a-9be8-91ffab7ae5b1' },
+    link: 'https://www.credly.com/badges/c9c29aab-a546-476a-9be8-91ffab7ae5b1', preview: 'assets/certs/mckinsey-certificate.png' },
   { kind: 'cert', img: 'assets/certs/cisco.png', title: 'Data Analytics Essentials', meta: 'Cisco · Issued Jun 2025',
     desc: 'Student-level credential covering how the data analytics process creates value, preparing and analyzing data with basic statistics, with hands-on work in Excel, SQL and Tableau.',
     link: 'https://www.credly.com/badges/12734fe9-e0c2-4f30-9c13-31e5b7bd8cb9' },
@@ -1498,6 +1504,7 @@ const CREDS = [
       : c.initials ? '<div class="plaque-logo text">' + esc(c.initials) + '</div>' : '<div class="plaque-logo">' + c.icon + '</div>';
     return '<div class="plaque" role="button" tabindex="0" aria-expanded="false">' + logo +
       '<div class="plaque-title">' + esc(c.title) + '</div>' +
+      (c.preview ? '<a class="plaque-preview" target="_blank" rel="noopener" href="' + esc(c.preview) + '" title="Open certificate"><img src="' + esc(c.preview) + '" alt="' + esc(c.title) + ' certificate" loading="lazy"></a>' : '') +
       '<div class="plaque-more"><div class="plaque-meta">' + esc(c.meta) + '</div><p class="plaque-desc">' + esc(c.desc) + '</p>' +
       (c.link ? '<a class="plaque-link" target="_blank" rel="noopener" href="' + esc(c.link) + '">📄 View Certificate</a>' : '') + '</div></div>';
   }).join('');
